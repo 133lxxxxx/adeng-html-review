@@ -1,0 +1,6517 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b2a27">
+  <meta name="description" content="阿灯整理的 HTML 期末复习手账：a 标签、锚点、表单、div 与盒模型、字体样式、固定定位、float 浮动、清除浮动。含交互演示、操作题骨架与 16 道自测题。">
+  <title>阿灯 · HTML 八大考点复习手账</title>
+  <style>
+/* =========================================================
+   阿灯 · HTML 八大考点复习手账
+   离线单文件样式：纸张 / 台灯 / 手账批注
+   ========================================================= */
+
+:root {
+  --ink: #1f2b29;
+  --ink-deep: #15201e;
+  --paper: #f3ecdf;
+  --paper-2: #faf5ea;
+  --card: #fffdf8;
+  --card-warm: #fffaf1;
+  --line: #e5d9c5;
+  --line-strong: #d4c4ab;
+  --muted: #6f685d;
+  --gold: #f4b942;
+  --gold-soft: #fff1cf;
+  --coral: #dd6444;
+  --coral-deep: #ad4328;
+  --coral-soft: #fff0e6;
+  --teal: #258278;
+  --teal-soft: #e5f3ee;
+  --shadow: 0 24px 60px rgba(56, 41, 19, 0.09);
+  --shadow-soft: 0 12px 30px rgba(56, 41, 19, 0.07);
+  --sans: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --mono: "Cascadia Code", "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --hand: "KaiTi", "STKaiti", "Kaiti SC", "楷体", serif;
+  --radius-xl: 32px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  min-width: 300px;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 6% 28%, rgba(244, 185, 66, 0.1), transparent 24rem),
+    radial-gradient(circle at 96% 58%, rgba(37, 130, 120, 0.07), transparent 28rem),
+    var(--paper);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.45;
+  background-image: radial-gradient(rgba(94, 72, 44, 0.14) 0.7px, transparent 0.8px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 85%, transparent 100%);
+}
+
+::selection {
+  color: var(--ink-deep);
+  background: #ffd77a;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img,
+svg,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+ul,
+ol {
+  margin-top: 0;
+}
+
+code {
+  font-family: var(--mono);
+}
+
+:not(pre) > code {
+  padding: 0.12em 0.42em;
+  border-radius: 6px;
+  color: #8b3f2c;
+  background: #f2e7d4;
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -80px;
+  left: 18px;
+  z-index: 999;
+  padding: 10px 16px;
+  color: var(--ink);
+  background: var(--gold);
+  border-radius: 10px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.wrap {
+  width: min(1180px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+/* =========================================================
+   Hero
+   ========================================================= */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 0 0 38px;
+  color: #fbf3df;
+  background:
+    radial-gradient(ellipse 520px 430px at 82% 42%, rgba(244, 185, 66, 0.22), transparent 68%),
+    radial-gradient(ellipse 480px 330px at 4% 0%, rgba(37, 130, 120, 0.3), transparent 68%),
+    linear-gradient(135deg, #172321 0%, #1d2d2a 55%, #243631 100%);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 247, 225, 0.16) 1px, transparent 1.3px);
+  background-size: 25px 25px;
+  mask-image: linear-gradient(to bottom, #000, transparent 88%);
+  opacity: 0.55;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  top: -180px;
+  right: -120px;
+  z-index: -1;
+  width: 520px;
+  height: 520px;
+  border: 1px solid rgba(244, 185, 66, 0.16);
+  border-radius: 50%;
+  box-shadow: 0 0 0 64px rgba(244, 185, 66, 0.025), 0 0 0 128px rgba(244, 185, 66, 0.018);
+}
+
+.hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 26px 0 12px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff4dd;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+.brand-lamp {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(244, 185, 66, 0.4);
+  border-radius: 50%;
+  background: rgba(244, 185, 66, 0.15);
+  box-shadow: inset 0 0 18px rgba(244, 185, 66, 0.12);
+}
+
+.brand-lamp svg {
+  width: 21px;
+  height: 21px;
+}
+
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.hero-links a {
+  padding: 7px 13px;
+  color: #dfe7da;
+  border-radius: 999px;
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.hero-links a:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.hero-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.17fr) minmax(350px, 0.83fr);
+  align-items: center;
+  gap: 34px;
+  padding: 48px 0 28px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  color: #f6ca6c;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gold);
+}
+
+.hero h1 {
+  margin-bottom: 24px;
+  color: #fff8e9;
+  font-size: clamp(48px, 6.1vw, 84px);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.055em;
+}
+
+.hero h1 .hl {
+  display: inline-block;
+  color: var(--gold);
+  border-bottom: 6px solid var(--coral);
+  border-radius: 3px;
+  line-height: 1.02;
+}
+
+.hero-lead {
+  max-width: 610px;
+  margin-bottom: 30px;
+  color: #d7dfd1;
+  font-size: clamp(15.5px, 1.45vw, 18.5px);
+  line-height: 1.9;
+}
+
+.hero-lead strong {
+  color: #fff6df;
+  font-weight: 650;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  color: #24302c;
+  background: var(--gold);
+  box-shadow: 0 10px 26px rgba(244, 185, 66, 0.2);
+}
+
+.btn-primary:hover {
+  background: #ffcb68;
+  box-shadow: 0 14px 30px rgba(244, 185, 66, 0.28);
+}
+
+.btn-ghost {
+  color: #ecead9;
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 246, 223, 0.24);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 246, 223, 0.42);
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 30px;
+  color: #aebdb0;
+  font-size: 12.5px;
+}
+
+.hero-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.hero-meta span::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 3px rgba(244, 185, 66, 0.12);
+}
+
+/* Hero artwork */
+
+.hero-art {
+  position: relative;
+  min-height: 456px;
+}
+
+.art-orbit {
+  position: absolute;
+  inset: 44px 38px 38px;
+  border: 1px dashed rgba(244, 185, 66, 0.24);
+  border-radius: 50%;
+  transform: rotate(-12deg);
+}
+
+.art-orbit::before,
+.art-orbit::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 6px rgba(244, 185, 66, 0.12);
+}
+
+.art-orbit::before {
+  top: 36px;
+  left: 40px;
+}
+
+.art-orbit::after {
+  right: 22px;
+  bottom: 76px;
+  background: #80c8bd;
+  box-shadow: 0 0 0 6px rgba(128, 200, 189, 0.12);
+}
+
+.art-glow {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(350px, 82%);
+  aspect-ratio: 1;
+  margin: 34px auto 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 47%, rgba(255, 236, 170, 0.58), rgba(244, 185, 66, 0.16) 42%, transparent 69%);
+}
+
+.art-glow::before,
+.art-glow::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 185, 66, 0.2);
+}
+
+.art-glow::before {
+  inset: 7%;
+}
+
+.art-glow::after {
+  inset: 17%;
+  border-style: dashed;
+  animation: spin-slow 50s linear infinite;
+}
+
+.bulb-card {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 210px;
+  height: 210px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  background: linear-gradient(145deg, rgba(255, 251, 229, 0.98), rgba(255, 220, 132, 0.9));
+  box-shadow: 0 0 90px rgba(255, 207, 99, 0.45), inset 0 -10px 25px rgba(203, 132, 26, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+}
+
+.bulb-card svg {
+  width: 142px;
+  height: 142px;
+}
+
+.art-chip {
+  position: absolute;
+  z-index: 2;
+  padding: 8px 12px;
+  color: #f6d98e;
+  border: 1px solid rgba(255, 244, 211, 0.16);
+  border-radius: 10px;
+  background: rgba(12, 24, 22, 0.74);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.22);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.4;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: bob 6.5s ease-in-out infinite;
+}
+
+.chip-link {
+  top: 26px;
+  left: 0;
+  transform: rotate(-5deg);
+}
+
+.chip-float {
+  top: 154px;
+  right: -2px;
+  transform: rotate(4.5deg);
+  color: #a7dfcc;
+  animation-delay: -2.2s;
+}
+
+.chip-fixed {
+  bottom: 122px;
+  left: 4px;
+  transform: rotate(3deg);
+  color: #ffb49e;
+  animation-delay: -4s;
+}
+
+.art-note {
+  position: absolute;
+  right: 2%;
+  bottom: 2px;
+  z-index: 3;
+  max-width: 258px;
+  padding: 15px 20px 14px;
+  color: #4e3a21;
+  border-radius: 4px 14px 14px 14px;
+  background: #fff4d7;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.26);
+  font-family: var(--hand);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.55;
+  transform: rotate(-3deg);
+}
+
+.art-note::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 28px;
+  width: 60px;
+  height: 20px;
+  background: rgba(244, 204, 121, 0.7);
+  transform: rotate(-4deg);
+}
+
+.art-note small {
+  display: block;
+  margin-top: 3px;
+  color: #876b46;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.exam-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 15px 20px;
+  border: 1px solid rgba(255, 244, 211, 0.14);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.055);
+  color: #d5ddcf;
+  font-size: 13px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.strip-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff3d5;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.strip-title::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--coral);
+  box-shadow: 0 0 0 4px rgba(221, 100, 68, 0.16);
+}
+
+.strip-item {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.strip-item b {
+  color: #ffe4a0;
+  font-weight: 650;
+}
+
+.strip-arrow {
+  margin-left: auto;
+  color: #93b8ae;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   Sticky course navigation
+   ========================================================= */
+
+.course-nav {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  border-bottom: 1px solid rgba(119, 95, 62, 0.14);
+  background: rgba(247, 241, 231, 0.91);
+  box-shadow: 0 7px 25px rgba(61, 43, 19, 0.055);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.course-nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  width: min(1228px, calc(100% - 24px));
+  margin-inline: auto;
+  padding: 9px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.course-nav-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 8px;
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.nav-mini i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--coral);
+  box-shadow: 0 0 0 4px rgba(221, 100, 68, 0.13);
+}
+
+.cn-link {
+  flex: 0 0 auto;
+  padding: 6px 10px;
+  color: #6c6457;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.cn-link:hover {
+  color: var(--ink);
+  background: #fff9ed;
+}
+
+.cn-link.is-active {
+  color: #fff8e9;
+  background: var(--ink);
+}
+
+.nav-progress {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  padding-left: 12px;
+  color: #655d52;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.progress-track {
+  display: block;
+  width: 58px;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #dfd3bf;
+}
+
+.progress-track i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--teal), #5db59f);
+  transition: width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* =========================================================
+   Main content & shared blocks
+   ========================================================= */
+
+.page {
+  width: min(1120px, calc(100% - 48px));
+  margin-inline: auto;
+  padding-bottom: 44px;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 20px;
+  margin: 70px 0 24px;
+}
+
+.section-kicker {
+  width: 100%;
+  margin-bottom: 0;
+  color: var(--coral-deep);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+
+.section-head p {
+  margin: 0 0 5px;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+.map-reset {
+  margin-left: auto;
+  padding: 5px 2px;
+  color: #887e70;
+  border: 0;
+  border-bottom: 1px dotted #b9aa94;
+  background: transparent;
+  font-size: 12px;
+}
+
+.map-reset:hover:not(:disabled) {
+  color: var(--coral-deep);
+  border-bottom-color: var(--coral);
+}
+
+.map-reset:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+/* Map cards */
+
+.map-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.map-card {
+  --accent: var(--coral);
+  --accent-soft: var(--coral-soft);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 195px;
+  padding: 19px 19px 16px 22px;
+  overflow: hidden;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: linear-gradient(145deg, #fffefa, #fcf6eb);
+  box-shadow: 0 4px 0 rgba(93, 69, 39, 0.045);
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.map-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--accent);
+  opacity: 0.9;
+}
+
+.map-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-soft);
+  transform: translateY(-4px);
+}
+
+.map-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.map-num {
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.map-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--teal);
+  font-size: 10.5px;
+  font-weight: 700;
+  opacity: 0;
+  transform: translateY(-3px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.map-card.is-mastered .map-done {
+  opacity: 1;
+  transform: none;
+}
+
+.map-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px;
+  height: 33px;
+  width: fit-content;
+  padding: 0 10px;
+  margin-bottom: 11px;
+  color: var(--accent);
+  border-radius: 10px;
+  background: var(--accent-soft);
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.map-card h3 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.map-card p {
+  margin: 0 0 13px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.map-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  color: #8f8474;
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+.map-arrow {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fffaf0;
+  font-family: var(--sans);
+  font-size: 13px;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.map-card:hover .map-arrow {
+  background: var(--accent-soft);
+  transform: translateX(2px);
+}
+
+/* Quick basics strip */
+
+.basics {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 22px;
+  margin-top: 20px;
+  padding: 22px 24px;
+  color: #e9ecdd;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(244, 185, 66, 0.12), transparent 48%),
+    #20302d;
+  box-shadow: 0 16px 36px rgba(29, 43, 40, 0.13);
+}
+
+.basics-title {
+  margin: 0;
+  color: #ffe0a0;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.basics-title small {
+  display: block;
+  margin-top: 5px;
+  color: #9ab0a6;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.basics-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.basics-list li {
+  position: relative;
+  padding-left: 18px;
+  color: #c6d2c9;
+  font-size: 12.5px;
+  line-height: 1.75;
+}
+
+.basics-list li::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f4b942;
+}
+
+.basics-list strong {
+  display: block;
+  margin-bottom: 1px;
+  color: #f4f0df;
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+.basics-list code {
+  color: #ffd88e;
+  background: rgba(255, 255, 255, 0.065);
+  font-size: 11.5px;
+}
+
+/* =========================================================
+   Topic sections
+   ========================================================= */
+
+.topic {
+  --accent: var(--coral);
+  --accent-soft: var(--coral-soft);
+  position: relative;
+  margin-top: 28px;
+  padding: clamp(22px, 3.8vw, 43px);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(180deg, #fffefa 0%, #fffaf1 100%);
+  box-shadow: var(--shadow-soft);
+}
+
+.topic-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 25px;
+  padding-bottom: 21px;
+  border-bottom: 1px dashed var(--line-strong);
+}
+
+.topic-title {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+.topic-no {
+  flex: 0 0 auto;
+  min-width: 74px;
+  color: var(--accent);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(48px, 5.6vw, 70px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+
+.topic-kicker {
+  margin: 0 0 2px;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.topic h2 {
+  margin: 0;
+  font-size: clamp(27px, 3.7vw, 38px);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+
+.master-btn {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px 6px 7px;
+  color: #726858;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.8);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.master-btn:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+.master-btn .tick {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  color: transparent;
+  border: 1.5px solid #cdbda6;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.master-btn[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 650;
+}
+
+.master-btn[aria-pressed="true"] .tick {
+  color: #fff;
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.one-liner {
+  margin: 0 0 23px;
+  padding-left: 16px;
+  color: var(--ink);
+  border-left: 4px solid var(--accent);
+  font-size: clamp(17px, 1.9vw, 21px);
+  font-weight: 650;
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+}
+
+.one-liner mark {
+  padding: 0 2px;
+  color: inherit;
+  background: linear-gradient(transparent 58%, var(--accent-soft) 58%);
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: start;
+  gap: 21px;
+}
+
+.two-col.even {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.two-col > *,
+.stack > *,
+.exam-grid > * {
+  min-width: 0;
+}
+
+.stack {
+  display: grid;
+  gap: 18px;
+}
+
+.block-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 16.5px;
+  font-weight: 750;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+.block-title::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.copy-text {
+  margin: 0 0 11px;
+  color: #514b41;
+  font-size: 14.5px;
+  line-height: 1.85;
+}
+
+.copy-text:last-child {
+  margin-bottom: 0;
+}
+
+.copy-text strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.spaced-top {
+  margin-top: 25px;
+}
+
+.copy-text small,
+.small-note {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.plain-list {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plain-list li {
+  position: relative;
+  padding-left: 17px;
+  color: #514b41;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.plain-list li::before {
+  content: "";
+  position: absolute;
+  top: 0.78em;
+  left: 2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.plain-list strong {
+  color: var(--ink);
+}
+
+.tip {
+  margin-top: 16px;
+  padding: 12px 15px;
+  color: #4b473e;
+  border: 1px solid #eadcc5;
+  border-left: 4px solid var(--accent);
+  border-radius: 4px 13px 13px 4px;
+  background: var(--accent-soft);
+  font-size: 13.5px;
+  line-height: 1.8;
+}
+
+.tip strong {
+  color: var(--ink);
+}
+
+.tip.warn {
+  border-color: #f0d2bd;
+  border-left-color: #d98056;
+  background: #fff3e9;
+}
+
+.tip-label {
+  display: inline-block;
+  margin-right: 4px;
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.tip.warn .tip-label {
+  color: #b6502d;
+}
+
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 13px 0 0;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  color: #5c554a;
+  border: 1px solid #e5d7c1;
+  border-radius: 999px;
+  background: #fbf5e9;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.pill.accent {
+  color: var(--accent);
+  border-color: transparent;
+  background: var(--accent-soft);
+  font-family: var(--sans);
+  font-weight: 600;
+}
+
+/* Tables */
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fffdf8;
+  scrollbar-width: thin;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+th {
+  padding: 10px 13px;
+  color: #6e6455;
+  border-bottom: 1px solid var(--line);
+  background: #f8f0e1;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: left;
+  white-space: nowrap;
+}
+
+td {
+  padding: 10px 13px;
+  color: #49443b;
+  border-bottom: 1px solid #eee4d3;
+  vertical-align: top;
+}
+
+tr:last-child td {
+  border-bottom: 0;
+}
+
+td:first-child {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+td strong {
+  color: var(--ink);
+}
+
+.table-wrap td > code:only-child,
+.table-wrap th > code:only-child {
+  white-space: nowrap;
+}
+
+.table-compact th,
+.table-compact td {
+  padding: 8px 11px;
+}
+
+/* Code cards */
+
+.code-card {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 17px;
+  background: #1a2523;
+  box-shadow: 0 13px 28px rgba(23, 35, 32, 0.14);
+}
+
+.code-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  color: #92a69c;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+  background: #141e1c;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.code-dots {
+  display: inline-flex;
+  gap: 4px;
+  margin-right: 3px;
+}
+
+.code-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #43524c;
+}
+
+.code-dots i:first-child {
+  background: #c76249;
+}
+
+.code-dots i:nth-child(2) {
+  background: #d3a046;
+}
+
+.code-dots i:nth-child(3) {
+  background: #428e72;
+}
+
+.copy-btn {
+  margin-left: auto;
+  padding: 3px 8px;
+  color: #b5c4bb;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.07);
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-transform: none;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.copy-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.copy-btn.copied {
+  color: #fff;
+  background: #2a7e69;
+}
+
+.code-card pre {
+  max-width: 100%;
+  margin: 0;
+  padding: 15px 17px 17px;
+  overflow-x: auto;
+  color: #eee8d7;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.78;
+  tab-size: 2;
+  scrollbar-width: thin;
+  scrollbar-color: #4c5e56 transparent;
+}
+
+.code-card pre code {
+  padding: 0;
+  color: inherit;
+  border-radius: 0;
+  background: none;
+  font-family: inherit;
+  font-size: inherit;
+  overflow-wrap: normal;
+  white-space: pre;
+}
+
+.code-note {
+  margin: 7px 2px 0;
+  color: #81796b;
+  font-size: 11.5px;
+  line-height: 1.7;
+}
+
+/* =========================================================
+   01 · <a>
+   ========================================================= */
+
+.link-demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 8px;
+  min-height: 67px;
+  margin-top: 11px;
+  padding: 9px 15px;
+  border-radius: 15px;
+  background: #21322e;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.link-demo::before {
+  content: "悬停试试";
+  margin-right: 3px;
+  color: #7fa297;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+}
+
+.link-demo a {
+  display: inline-block;
+  padding: 3px 7px;
+  color: #f4ecff;
+  font-family: "SimSun", "宋体", serif;
+  font-size: 18px;
+  line-height: 1.55;
+  text-decoration: none;
+  transition: color 0.18s ease, font-size 0.18s ease;
+}
+
+.link-demo a:hover {
+  color: #ffd166;
+  font-size: 26px;
+}
+
+.pseudo-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px 16px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pseudo-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  color: #544d42;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.pseudo-list code {
+  flex: 0 0 auto;
+  color: var(--coral-deep);
+  background: var(--coral-soft);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.order-note {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.order-note code {
+  color: var(--teal);
+  background: var(--teal-soft);
+}
+
+/* =========================================================
+   02 · Anchors
+   ========================================================= */
+
+.anchor-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.anchor-step {
+  padding: 12px 13px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fffaf1;
+}
+
+.anchor-step b {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--teal);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+}
+
+.anchor-step strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--ink);
+  font-size: 13.5px;
+}
+
+.anchor-step span {
+  display: block;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.65;
+}
+
+.route-diagram {
+  display: grid;
+  grid-template-columns: auto minmax(36px, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  margin: 15px 0 3px;
+  padding: 14px 13px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 15px;
+  background: #fbf5e9;
+  color: #554d40;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.55;
+}
+
+.route-pill {
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fffdf8;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.route-pill.strong {
+  color: var(--teal);
+  border-color: #b8d7cc;
+  background: var(--teal-soft);
+  font-weight: 700;
+}
+
+.route-line {
+  height: 1px;
+  background: repeating-linear-gradient(90deg, #baa98f 0 4px, transparent 4px 8px);
+}
+
+.route-arrow {
+  display: none;
+}
+
+.anchor-try {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 13px;
+  padding: 7px 13px;
+  color: var(--teal);
+  border: 1px solid #b8d7cc;
+  border-radius: 999px;
+  background: var(--teal-soft);
+  font-size: 12.5px;
+  font-weight: 650;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.anchor-try:hover {
+  background: #d7ede4;
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   03 · Form
+   ========================================================= */
+
+.form-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.form-types li {
+  padding: 4px 10px;
+  color: #514a40;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fbf5e9;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.form-types code {
+  color: #386278;
+  background: #eaf3f7;
+  font-size: 11.5px;
+}
+
+/* Form demo */
+
+.form-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 16px;
+  margin-top: 17px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 21px;
+  background: #fbf5e9;
+}
+
+.demo-form {
+  display: grid;
+  align-content: start;
+  gap: 11px;
+  min-width: 0;
+}
+
+.f-row {
+  display: grid;
+  grid-template-columns: 86px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.f-row > label,
+.f-label {
+  color: #4e473b;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.6;
+}
+
+.req {
+  margin-left: 2px;
+  color: var(--coral);
+  font-weight: 800;
+}
+
+.f-row input[type="text"],
+.f-row input[type="email"],
+.f-row input[type="tel"],
+.f-row select,
+.f-row textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  color: var(--ink);
+  border: 1.5px solid #d9ccb8;
+  border-radius: 10px;
+  background: #fffdf9;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  line-height: 1.5;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.f-row select {
+  padding-right: 26px;
+}
+
+.f-row textarea {
+  min-height: 64px;
+  line-height: 1.65;
+  resize: vertical;
+}
+
+.f-row input::placeholder,
+.f-row textarea::placeholder {
+  color: #aa9e8d;
+}
+
+.f-row input:focus,
+.f-row select:focus,
+.f-row textarea:focus {
+  border-color: var(--teal);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 130, 120, 0.11);
+}
+
+.f-row input:user-invalid,
+.f-row textarea:user-invalid {
+  border-color: #d77f5c;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.choices label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  color: #4e473b;
+  border: 1px solid #e2d6c3;
+  border-radius: 9px;
+  background: #fffcf5;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.55;
+  cursor: pointer;
+}
+
+.choices input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: var(--teal);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+  padding-left: 96px;
+}
+
+.btn-submit,
+.btn-reset {
+  min-height: 38px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 650;
+  line-height: 1.4;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.btn-submit {
+  color: #fff;
+  border: 1px solid #1d7067;
+  background: var(--teal);
+  box-shadow: 0 5px 13px rgba(37, 130, 120, 0.16);
+}
+
+.btn-submit:hover {
+  background: #1d7168;
+  transform: translateY(-1px);
+}
+
+.btn-reset {
+  color: #6d6354;
+  border: 1px solid #d7c9b4;
+  background: transparent;
+}
+
+.btn-reset:hover {
+  color: var(--ink);
+  background: #fffaf0;
+}
+
+.demo-result {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 270px;
+  padding: 15px 16px;
+  overflow: hidden;
+  color: #dbe6dd;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(244, 185, 66, 0.1), transparent 45%),
+    #1b2825;
+}
+
+.demo-result h4 {
+  margin: 0 0 8px;
+  color: #f4ca6e;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.result-output {
+  flex: 1;
+  margin: 0;
+  overflow-x: auto;
+  color: #d7e2d9;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.result-output.is-empty {
+  color: #8fa49a;
+}
+
+.result-tip {
+  margin: 10px 0 0;
+  padding-top: 9px;
+  color: #93a99e;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  font-size: 10.5px;
+  line-height: 1.65;
+}
+
+/* =========================================================
+   04 · div & box model
+   ========================================================= */
+
+.box-lab {
+  margin-top: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #fbf5e9;
+}
+
+.box-lab-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  align-items: stretch;
+}
+
+.box-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 302px;
+  padding: 22px 18px;
+  overflow-x: auto;
+  border-right: 1px dashed var(--line-strong);
+  background:
+    radial-gradient(rgba(85, 66, 40, 0.08) 0.7px, transparent 0.9px) 0 0 / 17px 17px,
+    #fffaf1;
+}
+
+.bm-margin {
+  flex: 0 0 auto;
+  padding: 15px;
+  border: 1px dashed #b7a58c;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.38);
+}
+
+.bm-border {
+  width: fit-content;
+  border: 2px solid #2d746b;
+  border-radius: 9px;
+  background: #edb650;
+  transition: padding 0.25s ease, border-width 0.25s ease;
+}
+
+.bm-content {
+  display: grid;
+  place-items: center;
+  width: 200px;
+  height: 70px;
+  color: #4e473b;
+  border-radius: 4px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.6), transparent),
+    #fff8e8;
+  box-shadow: inset 0 0 0 1px rgba(117, 88, 44, 0.1);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  white-space: nowrap;
+  transition: width 0.25s ease;
+}
+
+.box-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 13px;
+  margin: 0 0 15px;
+  padding: 0;
+  color: #62594b;
+  list-style: none;
+  font-size: 11px;
+}
+
+.box-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.swatch-margin {
+  border: 1px dashed #a39074;
+  background: #fff;
+}
+
+.swatch-border {
+  background: #2d746b;
+}
+
+.swatch-padding {
+  background: #edb650;
+}
+
+.swatch-content {
+  border: 1px solid #d7c7ae;
+  background: #fff8e8;
+}
+
+.box-controls {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 13px;
+  min-width: 0;
+  padding: 18px;
+  background: #fbf4e7;
+}
+
+.box-mode {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  padding: 4px;
+  border: 1px solid #e0d3be;
+  border-radius: 12px;
+  background: #f3e9d8;
+}
+
+.seg-btn {
+  padding: 6px 7px;
+  color: #716656;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  transition: color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.seg-btn:hover {
+  color: var(--ink);
+}
+
+.seg-btn.is-active {
+  color: #fff;
+  background: #2c776d;
+  box-shadow: 0 4px 10px rgba(37, 112, 102, 0.18);
+}
+
+.slider-row {
+  display: grid;
+  gap: 2px;
+}
+
+.slider-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #564d41;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.slider-label code {
+  color: #2b7168;
+  background: #e4f0ea;
+  font-size: 11px;
+}
+
+.slider-label output {
+  color: #2a5f58;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+input[type="range"] {
+  width: 100%;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--teal);
+  cursor: pointer;
+}
+
+.box-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.preset-btn {
+  padding: 4px 8px;
+  color: #736856;
+  border: 1px solid #decfb9;
+  border-radius: 8px;
+  background: #fffaf1;
+  font-size: 10.5px;
+  line-height: 1.55;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.preset-btn:hover {
+  color: #2b6f66;
+  border-color: #7eb4a9;
+}
+
+.box-result {
+  margin-top: 11px;
+  padding: 11px 13px;
+  border: 1px solid #c9dfd6;
+  border-radius: 13px;
+  background: #edf6f1;
+}
+
+.box-result-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 4px;
+  color: #42655d;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.box-result-label strong {
+  color: #1f6158;
+  font-family: var(--mono);
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.box-formula {
+  margin: 0;
+  color: #325a52;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.box-sub {
+  margin: 4px 0 0;
+  color: #507068;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+/* =========================================================
+   05 · Font lab
+   ========================================================= */
+
+.font-lab {
+  margin-top: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #fbf5e9;
+}
+
+.font-preview {
+  position: relative;
+  min-height: 184px;
+  padding: 39px 21px 22px;
+  overflow: hidden;
+  border-bottom: 1px dashed var(--line-strong);
+  background:
+    linear-gradient(90deg, transparent 45px, rgba(226, 100, 68, 0.16) 45px, rgba(226, 100, 68, 0.16) 46px, transparent 46px),
+    repeating-linear-gradient(0deg, transparent 0 31px, rgba(108, 83, 48, 0.075) 31px 32px),
+    #fffaf0;
+}
+
+.preview-label {
+  position: absolute;
+  top: 12px;
+  left: 21px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #9a8a74;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.preview-label::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.font-preview p {
+  margin: 0;
+  color: #b95379;
+  font-size: 28px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  transition: font-size 0.15s ease, color 0.15s ease, letter-spacing 0.15s ease;
+}
+
+.font-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 21px;
+  padding: 17px 19px 19px;
+}
+
+.font-control {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.font-control.wide {
+  grid-column: 1 / -1;
+}
+
+.font-control > label,
+.font-control .control-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #564d41;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.font-control label code {
+  color: #a54a69;
+  background: #f8e8ef;
+  font-size: 11px;
+}
+
+.font-control select {
+  width: 100%;
+  min-width: 0;
+  padding: 6px 9px;
+  color: var(--ink);
+  border: 1px solid #d9ccb8;
+  border-radius: 9px;
+  background: #fffdf9;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.font-control select:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(185, 85, 123, 0.11);
+}
+
+.control-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+
+.font-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  color: #5b5042;
+  border: 1px solid #dfd1bd;
+  border-radius: 9px;
+  background: #fffaf2;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.font-check input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: #b9557b;
+}
+
+.font-check:has(input:checked) {
+  color: #93405f;
+  border-color: #d8a9bc;
+  background: #fbeef3;
+}
+
+.font-color-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.font-color-wrap input[type="color"] {
+  width: 34px;
+  height: 29px;
+  padding: 2px;
+  border: 1px solid #d9ccb8;
+  border-radius: 8px;
+  background: #fffdf9;
+  cursor: pointer;
+}
+
+.font-color-wrap output {
+  color: #6c5a4c;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.font-css-card {
+  margin: 0;
+  overflow-x: auto;
+  padding: 14px 18px 16px;
+  color: #eae7d8;
+  background: #1a2523;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.7;
+  scrollbar-width: thin;
+}
+
+.font-css-card code {
+  padding: 0;
+  color: inherit;
+  background: none;
+  font-size: inherit;
+  white-space: pre;
+}
+
+.font-css-label {
+  display: block;
+  margin-bottom: 6px;
+  color: #91a79c;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   06 · Fixed positioning demo
+   ========================================================= */
+
+.fixed-lab {
+  margin-top: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #f5eeff;
+}
+
+.fixed-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--line);
+  background: #fbf5e9;
+}
+
+.fixed-toolbar .lab-caption {
+  margin-right: auto;
+  color: #786e60;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.mode-btn {
+  padding: 5px 10px;
+  color: #655b4d;
+  border: 1px solid #dacdb9;
+  border-radius: 999px;
+  background: #fffdf8;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.mode-btn:hover {
+  border-color: #8f73bd;
+  color: #593d86;
+}
+
+.mode-btn.is-active {
+  color: #fff;
+  border-color: #7050b0;
+  background: #7050b0;
+}
+
+.fixed-frame {
+  display: block;
+  width: 100%;
+  height: 310px;
+  border: 0;
+  background: #fff9ee;
+}
+
+.fixed-caption {
+  margin: 0;
+  padding: 10px 14px 12px;
+  color: #786e60;
+  border-top: 1px solid var(--line);
+  background: #fbf5e9;
+  font-size: 11.5px;
+  line-height: 1.75;
+}
+
+.fixed-caption strong {
+  color: #5e4292;
+}
+
+/* =========================================================
+   07 / 08 · Float lab & clearfix
+   ========================================================= */
+
+.float-lab {
+  margin-top: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #fbf5e9;
+}
+
+.float-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 14px 0;
+}
+
+.float-toolbar .lab-caption {
+  margin-right: auto;
+  color: #786e60;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.float-stage {
+  margin: 12px 14px 0;
+  padding: 15px;
+  overflow: hidden;
+  border: 1px solid #e5d9c5;
+  border-radius: 16px;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 25px, rgba(111, 88, 54, 0.075) 25px 26px),
+    #fffdf8;
+}
+
+.float-parent {
+  width: 100%;
+  background: rgba(37, 130, 120, 0.075);
+  outline: 2px dashed #ae9c83;
+  outline-offset: -1px;
+  border-radius: 12px;
+}
+
+.fbox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 96px;
+  color: #fff;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.fbox small {
+  margin-top: 3px;
+  color: inherit;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 400;
+  opacity: 0.88;
+}
+
+.fbox-blue {
+  width: 44%;
+  background: linear-gradient(135deg, #3a76b6, #6397d1);
+  box-shadow: 0 7px 16px rgba(49, 100, 159, 0.16);
+}
+
+.fbox-orange {
+  width: 38%;
+  height: 70px;
+  color: #352215;
+  background: linear-gradient(135deg, #e59159, #f0b36e);
+  box-shadow: 0 7px 16px rgba(180, 106, 50, 0.16);
+}
+
+.float-lab[data-scene="float"] .fbox-blue,
+.float-lab[data-scene="clear"] .fbox-blue {
+  float: left;
+}
+
+.float-lab[data-scene="float"] .fbox-orange,
+.float-lab[data-scene="clear"] .fbox-orange {
+  float: right;
+}
+
+.float-lab[data-scene="clear"] .float-parent::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+.after-box {
+  margin-top: 9px;
+  padding: 12px 14px;
+  color: #fff6e6;
+  border-radius: 11px;
+  background: #2a3a35;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.55;
+  text-align: center;
+  letter-spacing: 0.01em;
+}
+
+.float-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px 12px;
+  margin: 0 14px 14px;
+  padding: 11px 13px;
+  color: #5c5548;
+  border-top: 1px dashed #d7cbb7;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.float-readout strong {
+  color: #2b6e65;
+  font-family: var(--mono);
+  font-size: 19px;
+  font-weight: 800;
+}
+
+#floatMessage {
+  flex: 1 1 220px;
+  color: #776c5d;
+  font-size: 12px;
+}
+
+.float-readout.is-collapsed strong {
+  color: #bf4d2c;
+}
+
+.float-readout.is-collapsed #floatMessage {
+  color: #ab4a2e;
+}
+
+/* Clearfix method cards */
+
+.method-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 17px;
+}
+
+.method-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: #fffaf1;
+}
+
+.method-card.featured {
+  border-color: #e4bfa9;
+  background: #fff5ed;
+}
+
+.method-tag {
+  display: inline-block;
+  margin-bottom: 7px;
+  color: #a95c37;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.method-card h3 {
+  margin: 0 0 5px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+.method-card p {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.75;
+}
+
+.method-card .code-card {
+  margin-top: auto;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.method-card .code-card pre {
+  padding: 11px 12px 12px;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.method-card .code-head {
+  padding: 6px 10px;
+  font-size: 9px;
+}
+
+.symptom-chain {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin: 14px 0 0;
+}
+
+.symptom-item {
+  position: relative;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: #fffaf1;
+}
+
+.symptom-item b {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.symptom-item span {
+  color: #524a3f;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+/* =========================================================
+   Exam assembled section
+   ========================================================= */
+
+.exam-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: 68px;
+  padding: clamp(23px, 4vw, 46px);
+  color: #f5efdd;
+  border-radius: 35px;
+  background:
+    radial-gradient(ellipse 480px 380px at 100% 0%, rgba(244, 185, 66, 0.15), transparent 68%),
+    radial-gradient(ellipse 400px 300px at 0% 100%, rgba(37, 130, 120, 0.22), transparent 68%),
+    #1b2a27;
+  box-shadow: 0 24px 55px rgba(27, 42, 39, 0.2);
+}
+
+.exam-section::before {
+  content: "</>";
+  position: absolute;
+  top: 4px;
+  right: 26px;
+  z-index: -1;
+  color: rgba(255, 255, 255, 0.035);
+  font-family: var(--mono);
+  font-size: clamp(90px, 15vw, 200px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.1em;
+  pointer-events: none;
+}
+
+.exam-section .section-head {
+  margin: 0 0 24px;
+}
+
+.exam-section .section-kicker {
+  color: #f2bf62;
+}
+
+.exam-section .section-head h2 {
+  max-width: 820px;
+  color: #fff8e8;
+}
+
+.exam-section .section-head p {
+  max-width: 760px;
+  color: #bfd0c3;
+}
+
+.exam-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 17px;
+}
+
+.exam-panel {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid rgba(255, 246, 220, 0.12);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.exam-panel h3 {
+  margin: 0 0 2px;
+  color: #ffdf9b;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.exam-panel > p {
+  margin: 0 0 11px;
+  color: #a8beb1;
+  font-size: 11.5px;
+  line-height: 1.75;
+}
+
+.exam-panel .code-card {
+  background: #131d1b;
+  border-color: rgba(255, 255, 255, 0.07);
+}
+
+.exam-panel .code-head {
+  background: #0f1816;
+}
+
+.exam-panel .code-card pre {
+  padding: 13px 14px 15px;
+  font-size: 11.5px;
+  line-height: 1.73;
+}
+
+.exam-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 19px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.exam-steps li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #d9e2d7;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.exam-steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  color: #20312d;
+  border-radius: 50%;
+  background: #edbf67;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.exam-steps li:not(:last-child)::after {
+  content: "→";
+  margin-left: 5px;
+  color: #76978b;
+  font-family: var(--mono);
+  font-weight: 400;
+}
+
+.exam-check {
+  margin-top: 18px;
+  padding: 19px 21px;
+  color: #394a43;
+  border-radius: 20px;
+  background: #fbf1d9;
+}
+
+.exam-check h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 11px;
+  color: #293a34;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.exam-check h3 span {
+  padding: 2px 8px;
+  color: #8b4c2c;
+  border-radius: 999px;
+  background: #f6d8b4;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.checklist {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: check;
+}
+
+.checklist li {
+  position: relative;
+  padding-left: 24px;
+  color: #47564f;
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+
+.checklist li::before {
+  counter-increment: check;
+  content: counter(check);
+  position: absolute;
+  top: 0.24em;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  color: #fff4d6;
+  border-radius: 50%;
+  background: #3e6d60;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.checklist strong {
+  color: #24352f;
+}
+
+/* =========================================================
+   Errata
+   ========================================================= */
+
+.errata {
+  display: grid;
+  grid-template-columns: 50px minmax(0, 1fr);
+  gap: 17px;
+  margin-top: 25px;
+  padding: 21px 23px;
+  border: 1px solid #efc9a8;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(244, 185, 66, 0.17), transparent 37%),
+    #fff5e8;
+  box-shadow: 0 10px 25px rgba(117, 75, 33, 0.05);
+}
+
+.errata-icon {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  color: #fff8e8;
+  border-radius: 14px;
+  background: var(--coral);
+  box-shadow: 0 7px 15px rgba(221, 100, 68, 0.22);
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.errata-kicker {
+  margin: 0 0 3px;
+  color: #b34a2b;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.errata h2 {
+  margin: 0 0 7px;
+  font-size: clamp(19px, 2.5vw, 25px);
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+}
+
+.errata > div > p:not(.errata-kicker) {
+  margin: 0 0 12px;
+  color: #685343;
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.errata-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.errata-card {
+  padding: 11px 13px;
+  border: 1px solid #efd8bd;
+  border-radius: 13px;
+  background: rgba(255, 252, 243, 0.72);
+}
+
+.errata-card strong {
+  display: block;
+  margin-bottom: 3px;
+  color: #4c3d2c;
+  font-size: 12.5px;
+}
+
+.errata-card p {
+  margin: 0;
+  color: #74614e;
+  font-size: 12px;
+  line-height: 1.78;
+}
+
+.errata-card code {
+  color: #9d4529;
+  background: #f9e3cd;
+  font-size: 11.5px;
+}
+
+/* =========================================================
+   Quiz
+   ========================================================= */
+
+.quiz-shell {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: 68px;
+  padding: clamp(23px, 4vw, 45px);
+  color: #f5efdd;
+  border-radius: 35px;
+  background:
+    radial-gradient(ellipse 500px 380px at 94% 2%, rgba(244, 185, 66, 0.2), transparent 68%),
+    radial-gradient(ellipse 430px 350px at 0% 100%, rgba(37, 130, 120, 0.28), transparent 68%),
+    linear-gradient(145deg, #172521, #20332e);
+  box-shadow: 0 24px 55px rgba(27, 42, 39, 0.2);
+}
+
+.quiz-shell::before {
+  content: "?";
+  position: absolute;
+  right: 5%;
+  bottom: -26%;
+  z-index: -1;
+  color: rgba(244, 185, 66, 0.055);
+  font-family: Georgia, serif;
+  font-size: 430px;
+  font-weight: 700;
+  line-height: 1;
+  transform: rotate(11deg);
+  pointer-events: none;
+}
+
+.quiz-intro {
+  max-width: 760px;
+  margin-bottom: 22px;
+}
+
+.quiz-intro .section-kicker {
+  margin-bottom: 6px;
+  color: #f2bf62;
+}
+
+.quiz-intro h2 {
+  margin: 0 0 8px;
+  color: #fff8e8;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+
+.quiz-intro p {
+  margin: 0;
+  color: #c0d0c4;
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.quiz-card {
+  padding: clamp(18px, 3vw, 29px);
+  color: var(--ink);
+  border-radius: 25px;
+  background: #fffaf1;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.15);
+}
+
+.quiz-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+  color: #746a5a;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.quiz-count {
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.quiz-topic {
+  padding: 2px 9px;
+  color: #2a7167;
+  border-radius: 999px;
+  background: var(--teal-soft);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.quiz-best {
+  margin-left: auto;
+  color: #918270;
+  font-size: 11.5px;
+}
+
+.quiz-progress-track {
+  height: 5px;
+  margin-bottom: 23px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e9decb;
+}
+
+.quiz-progress-track i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--teal), #e2a443);
+  transition: width 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.quiz-prompt {
+  margin: 0 0 17px;
+  color: var(--ink);
+  font-size: clamp(18px, 2.1vw, 22px);
+  font-weight: 750;
+  line-height: 1.7;
+  letter-spacing: -0.015em;
+}
+
+.quiz-prompt code {
+  color: #8c3f2b;
+  background: #f4e6d0;
+  font-size: 0.9em;
+  white-space: normal;
+}
+
+.quiz-options {
+  display: grid;
+  gap: 8px;
+}
+
+.quiz-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  width: 100%;
+  padding: 11px 13px;
+  color: #403b32;
+  border: 1.5px solid #e4d8c4;
+  border-radius: 13px;
+  background: #fffdf8;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.75;
+  text-align: left;
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+}
+
+.quiz-option:hover:not(:disabled) {
+  border-color: #64a99c;
+  background: #f7fcfa;
+  transform: translateX(2px);
+}
+
+.quiz-option:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.quiz-option .letter {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  margin-top: 2px;
+  color: #6e6352;
+  border: 1px solid #dfd2bd;
+  border-radius: 50%;
+  background: #fbf4e7;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1;
+  transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.quiz-option .option-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.quiz-option .option-text code {
+  color: #226d63;
+  background: #e7f3ee;
+  font-size: 0.88em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.quiz-option.is-correct {
+  color: #225d55;
+  border-color: #4c9f90;
+  background: #eaf7f1;
+}
+
+.quiz-option.is-correct .letter {
+  color: #fff;
+  border-color: #2e8577;
+  background: #2e8577;
+}
+
+.quiz-option.is-correct .option-text code {
+  color: #1e685d;
+  background: #d9eee5;
+}
+
+.quiz-option.is-wrong {
+  color: #934029;
+  border-color: #d78467;
+  background: #fff0e8;
+}
+
+.quiz-option.is-wrong .letter {
+  color: #fff;
+  border-color: #c85d3e;
+  background: #c85d3e;
+}
+
+.quiz-feedback {
+  display: none;
+  margin-top: 15px;
+  padding: 13px 15px;
+  border: 1px solid #cbe2d8;
+  border-left: 4px solid #2f8a7b;
+  border-radius: 4px 13px 13px 4px;
+  background: #edf8f2;
+  color: #365b52;
+  font-size: 13.5px;
+  line-height: 1.8;
+}
+
+.quiz-feedback.is-visible {
+  display: block;
+}
+
+.quiz-feedback.is-wrong {
+  border-color: #f0d2bd;
+  border-left-color: #cf6b4b;
+  background: #fff3e9;
+  color: #7c4b38;
+}
+
+.quiz-feedback strong {
+  display: block;
+  margin-bottom: 2px;
+  color: #225f55;
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+.quiz-feedback.is-wrong strong {
+  color: #a3452b;
+}
+
+.quiz-feedback p {
+  margin: 0;
+}
+
+.quiz-feedback a {
+  display: inline-block;
+  margin-top: 6px;
+  color: #236e64;
+  font-size: 12.5px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.quiz-feedback.is-wrong a {
+  color: #9c452c;
+}
+
+.quiz-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 17px;
+}
+
+.quiz-hint {
+  margin: 0;
+  color: #8a7c69;
+  font-size: 11.5px;
+  line-height: 1.65;
+}
+
+.quiz-next {
+  min-width: 108px;
+  min-height: 40px;
+  padding: 8px 17px;
+  color: #fff8e8;
+  border: 1px solid #1a2a26;
+  border-radius: 999px;
+  background: #213530;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  transition: transform 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+}
+
+.quiz-next:hover:not(:disabled) {
+  background: #2e4b43;
+  transform: translateY(-1px);
+}
+
+.quiz-next:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.quiz-result {
+  text-align: center;
+}
+
+.quiz-result-kicker {
+  margin: 0 0 5px;
+  color: #2c7a6e;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.quiz-result-score {
+  margin: 0;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(56px, 11vw, 96px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.quiz-result-score span {
+  color: #958572;
+  font-family: var(--sans);
+  font-size: 0.29em;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.quiz-result h3 {
+  margin: 8px 0 4px;
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.quiz-result p {
+  max-width: 560px;
+  margin: 0 auto 15px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.85;
+}
+
+.quiz-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+}
+
+.quiz-result-actions .quiz-next {
+  color: #fff8e8;
+}
+
+.quiz-result-actions .btn-ghost {
+  color: #2c4f47;
+  border-color: #c5d6c9;
+  background: #f3f9f5;
+}
+
+.quiz-result-actions .btn-ghost:hover {
+  background: #e7f4ec;
+}
+
+.quiz-result-topics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 0 15px;
+}
+
+.quiz-result-topics a {
+  padding: 4px 10px;
+  color: #9d452c;
+  border: 1px solid #f0cbb4;
+  border-radius: 999px;
+  background: #fff1e6;
+  font-size: 11.5px;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.quiz-result-topics a:hover {
+  background: #ffe8d9;
+}
+
+/* =========================================================
+   Footer & floating back-to-top
+   ========================================================= */
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 28px;
+  padding: 37px 4px 0;
+}
+
+.footer-brand {
+  margin: 0 0 5px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.footer-brand span {
+  color: var(--coral);
+}
+
+.footer-copy {
+  max-width: 610px;
+  margin: 0;
+  color: #837969;
+  font-size: 11.5px;
+  line-height: 1.8;
+}
+
+.footer-wish {
+  margin: 0 0 6px;
+  color: #564c40;
+  font-family: var(--hand);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: right;
+}
+
+.print-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+  padding: 5px 11px;
+  color: #6a5f50;
+  border: 1px solid #d4c5ae;
+  border-radius: 999px;
+  background: transparent;
+  font-size: 11px;
+  line-height: 1.5;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.print-btn:hover {
+  color: var(--ink);
+  border-color: #94836b;
+  background: #fffaf0;
+}
+
+.back-top {
+  position: fixed;
+  right: clamp(14px, 2.7vw, 36px);
+  bottom: clamp(18px, 3.6vh, 38px);
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: #fff7e6;
+  border: 2px solid #fff3da;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #e47b56, #ca5738);
+  box-shadow: 0 10px 24px rgba(112, 56, 34, 0.28);
+  font-family: var(--sans);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(9px) scale(0.92);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease, background 0.2s ease;
+}
+
+.back-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.back-top:hover {
+  background: linear-gradient(145deg, #ef8a65, #d45f3d);
+}
+
+/* =========================================================
+   Animations
+   ========================================================= */
+
+@keyframes bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -7px;
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 1080px) {
+  .hero-main {
+    grid-template-columns: minmax(0, 1.08fr) minmax(310px, 0.92fr);
+    gap: 18px;
+  }
+
+  .hero-art {
+    transform: scale(0.94);
+    transform-origin: center;
+  }
+
+  .map-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .map-card {
+    padding: 16px 14px 14px 18px;
+  }
+
+  .map-card h3 {
+    font-size: 18px;
+  }
+
+  .method-grid {
+    gap: 9px;
+  }
+
+  .method-card {
+    padding: 13px;
+  }
+}
+
+@media (max-width: 930px) {
+  .hero-main {
+    grid-template-columns: 1fr;
+    padding-top: 38px;
+  }
+
+  .hero-copy {
+    max-width: 700px;
+  }
+
+  .hero-art {
+    width: min(500px, 100%);
+    margin: -8px auto 0;
+    transform: none;
+  }
+
+  .hero h1 {
+    font-size: clamp(48px, 9vw, 78px);
+  }
+
+  .map-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .map-card {
+    min-height: 174px;
+    padding: 17px 18px 15px 22px;
+  }
+
+  .two-col,
+  .two-col.even,
+  .exam-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .method-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .method-card .code-card pre {
+    font-size: 11.5px;
+  }
+
+  .form-demo {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-result {
+    min-height: 200px;
+  }
+
+  .box-lab-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .box-visual {
+    border-right: 0;
+    border-bottom: 1px dashed var(--line-strong);
+  }
+
+  .font-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .wrap,
+  .page {
+    width: min(100% - 30px, 1120px);
+  }
+
+  .hero {
+    padding-bottom: 24px;
+  }
+
+  .hero-top {
+    padding-top: 18px;
+  }
+
+  .hero-links {
+    display: none;
+  }
+
+  .hero-main {
+    padding-top: 27px;
+    gap: 14px;
+  }
+
+  .hero h1 {
+    margin-bottom: 18px;
+    font-size: clamp(43px, 12vw, 64px);
+    letter-spacing: -0.06em;
+  }
+
+  .hero-lead {
+    margin-bottom: 22px;
+    font-size: 15px;
+  }
+
+  .hero-art {
+    min-height: 393px;
+    width: min(390px, 100%);
+  }
+
+  .art-glow {
+    width: min(290px, 81%);
+    margin-top: 28px;
+  }
+
+  .bulb-card {
+    width: 170px;
+    height: 170px;
+  }
+
+  .bulb-card svg {
+    width: 116px;
+    height: 116px;
+  }
+
+  .art-chip {
+    font-size: 10px;
+    padding: 6px 9px;
+  }
+
+  .chip-link {
+    top: 12px;
+    left: 2px;
+  }
+
+  .chip-float {
+    top: 115px;
+    right: 0;
+  }
+
+  .chip-fixed {
+    bottom: 113px;
+    left: 2px;
+  }
+
+  .art-note {
+    right: 5px;
+    max-width: 231px;
+    padding: 12px 16px;
+    font-size: 16px;
+  }
+
+  .exam-strip {
+    gap: 6px 12px;
+    padding: 12px 14px;
+    font-size: 11.5px;
+    line-height: 1.65;
+  }
+
+  .strip-arrow {
+    display: none;
+  }
+
+  .course-nav-inner {
+    width: calc(100% - 16px);
+    padding: 8px 0;
+  }
+
+  .nav-mini {
+    display: none;
+  }
+
+  .nav-progress {
+    padding-left: 6px;
+  }
+
+  .progress-track {
+    display: none;
+  }
+
+  .cn-link {
+    padding: 6px 8px;
+    font-size: 11.5px;
+  }
+
+  .section-head {
+    margin-top: 52px;
+  }
+
+  .section-head p {
+    font-size: 13px;
+  }
+
+  .map-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .map-card {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 14px;
+    padding: 15px 16px 14px 19px;
+  }
+
+  .map-card::before {
+    width: 4px;
+  }
+
+  .map-card-top {
+    display: contents;
+  }
+
+  .map-num {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+  }
+
+  .map-done {
+    position: absolute;
+    top: 13px;
+    right: 14px;
+  }
+
+  .map-glyph {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 0;
+  }
+
+  .map-card h3 {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    margin: 0;
+    font-size: 18px;
+  }
+
+  .map-card p {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+    font-size: 12px;
+  }
+
+  .map-foot {
+    display: none;
+  }
+
+  .basics {
+    grid-template-columns: 1fr;
+    gap: 11px;
+    padding: 17px 17px 18px;
+  }
+
+  .basics-title small {
+    display: inline;
+    margin-left: 5px;
+  }
+
+  .basics-list {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .topic {
+    margin-top: 18px;
+    border-radius: 25px;
+  }
+
+  .topic-head {
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 20px;
+    padding-bottom: 17px;
+  }
+
+  .topic-title {
+    gap: 12px;
+  }
+
+  .topic-no {
+    min-width: 55px;
+    font-size: 48px;
+  }
+
+  .topic h2 {
+    font-size: 26px;
+  }
+
+  .topic-kicker {
+    font-size: 9.5px;
+  }
+
+  .master-btn {
+    padding: 5px 10px 5px 6px;
+    font-size: 11px;
+  }
+
+  .master-btn .tick {
+    width: 18px;
+    height: 18px;
+  }
+
+  .one-liner {
+    margin-bottom: 19px;
+    padding-left: 12px;
+    font-size: 16.5px;
+  }
+
+  .pseudo-list {
+    grid-template-columns: 1fr;
+  }
+
+  .anchor-steps {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .anchor-step {
+    display: grid;
+    grid-template-columns: 29px 1fr;
+    column-gap: 6px;
+    padding: 10px 12px;
+  }
+
+  .anchor-step b {
+    grid-row: 1 / span 2;
+    margin: 2px 0 0;
+  }
+
+  .anchor-step strong {
+    grid-column: 2;
+  }
+
+  .anchor-step span {
+    grid-column: 2;
+  }
+
+  .route-diagram {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+    padding: 11px 8px;
+    font-size: 10.5px;
+  }
+
+  .route-line {
+    width: 22px;
+    flex: 0 0 auto;
+  }
+
+  .route-pill {
+    padding: 4px 7px;
+  }
+
+  .form-demo {
+    padding: 13px;
+    gap: 12px;
+  }
+
+  .f-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .form-actions {
+    padding-left: 0;
+  }
+
+  .demo-result {
+    padding: 13px;
+  }
+
+  .pseudo-list code {
+    font-size: 11px;
+  }
+
+  .box-controls {
+    padding: 15px 14px 17px;
+  }
+
+  .font-controls {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 15px 14px 17px;
+  }
+
+  .font-preview {
+    padding-inline: 16px;
+    background:
+      linear-gradient(90deg, transparent 30px, rgba(226, 100, 68, 0.16) 30px, rgba(226, 100, 68, 0.16) 31px, transparent 31px),
+      repeating-linear-gradient(0deg, transparent 0 31px, rgba(108, 83, 48, 0.075) 31px 32px),
+      #fffaf0;
+  }
+
+  .preview-label {
+    left: 16px;
+  }
+
+  .fixed-toolbar .lab-caption,
+  .float-toolbar .lab-caption {
+    flex-basis: 100%;
+    margin-bottom: 2px;
+  }
+
+  .fixed-frame {
+    height: 280px;
+  }
+
+  .float-toolbar {
+    padding: 11px 11px 0;
+  }
+
+  .float-stage {
+    margin: 10px 11px 0;
+    padding: 11px;
+  }
+
+  .float-readout {
+    margin: 0 11px 11px;
+  }
+
+  .method-card {
+    padding: 15px;
+  }
+
+  .symptom-chain {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .symptom-item {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    align-items: baseline;
+    gap: 5px;
+    padding: 9px 11px;
+  }
+
+  .symptom-item b {
+    margin: 0;
+  }
+
+  .exam-section,
+  .quiz-shell {
+    margin-top: 54px;
+    border-radius: 27px;
+  }
+
+  .exam-panel {
+    padding: 13px;
+  }
+
+  .exam-panel .code-card pre {
+    font-size: 11px;
+  }
+
+  .exam-check {
+    padding: 15px;
+  }
+
+  .checklist {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .errata {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 17px;
+    border-radius: 21px;
+  }
+
+  .errata-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 11px;
+    font-size: 21px;
+  }
+
+  .errata-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quiz-intro p {
+    font-size: 13px;
+  }
+
+  .quiz-card {
+    border-radius: 20px;
+  }
+
+  .quiz-best {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+
+  .quiz-option {
+    padding: 10px 11px;
+    font-size: 13.5px;
+  }
+
+  .quiz-next {
+    flex: 1 1 100%;
+  }
+
+  .quiz-footer .quiz-hint {
+    flex-basis: 100%;
+  }
+
+  .quiz-result-actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .site-footer {
+    padding-top: 27px;
+    padding-bottom: 10px;
+  }
+
+  .footer-wish {
+    text-align: left;
+  }
+
+  .back-top {
+    width: 43px;
+    height: 43px;
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 390px) {
+  .wrap,
+  .page {
+    width: min(100% - 22px, 1120px);
+  }
+
+  .hero-copy .eyebrow {
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+  }
+
+  .hero-art {
+    min-height: 365px;
+  }
+
+  .art-note {
+    font-size: 15px;
+  }
+
+  .topic {
+    padding: 19px 15px 21px;
+  }
+
+  .topic-title {
+    gap: 9px;
+  }
+
+  .topic-no {
+    min-width: 49px;
+    font-size: 42px;
+  }
+
+  .code-card pre {
+    padding-inline: 13px;
+    font-size: 12px;
+  }
+}
+
+/* =========================================================
+   Motion preferences
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* =========================================================
+   Print
+   ========================================================= */
+
+@media print {
+  @page {
+    margin: 13mm;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    color: #111;
+    background: #fff;
+    font-size: 10.5pt;
+  }
+
+  body::before,
+  .course-nav,
+  .back-top,
+  .hero-art,
+  .hero-links,
+  .hero-actions,
+  .copy-btn,
+  .master-btn,
+  .map-reset,
+  .print-btn,
+  .quiz-shell,
+  .fixed-toolbar,
+  .font-controls,
+  .float-toolbar,
+  .box-controls,
+  .form-demo {
+    display: none !important;
+  }
+
+  .hero {
+    padding: 0 0 14px;
+    color: #111;
+    background: #fff !important;
+    border-bottom: 2px solid #222;
+  }
+
+  .hero::before,
+  .hero::after {
+    display: none;
+  }
+
+  .hero h1 {
+    color: #111;
+    font-size: 34pt;
+  }
+
+  .hero h1 .hl {
+    color: #111;
+    border-bottom-color: #555;
+  }
+
+  .hero-lead,
+  .hero-meta,
+  .strip-item,
+  .strip-title,
+  .strip-item b {
+    color: #222 !important;
+  }
+
+  .eyebrow {
+    color: #333;
+  }
+
+  .hero-main {
+    display: block;
+    padding: 13px 0 6px;
+  }
+
+  .exam-strip {
+    color: #222;
+    border: 1px solid #bbb;
+    background: #fff;
+  }
+
+  .wrap,
+  .page {
+    width: 100%;
+  }
+
+  .page {
+    padding-bottom: 0;
+  }
+
+  .section-head {
+    margin: 20px 0 9px;
+  }
+
+  .section-kicker {
+    color: #333;
+  }
+
+  .map-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+
+  .map-card {
+    min-height: 0;
+    padding: 8px;
+    border: 1px solid #bbb;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .map-foot,
+  .map-arrow {
+    display: none;
+  }
+
+  .basics {
+    color: #111;
+    border: 1px solid #999;
+    background: #fff;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .basics-title,
+  .basics-title small,
+  .basics-list li,
+  .basics-list strong,
+  .basics-list code {
+    color: #111;
+  }
+
+  .basics-list code {
+    background: #eee;
+  }
+
+  .topic {
+    margin-top: 16px;
+    padding: 16px;
+    border: 1px solid #aaa;
+    border-top: 3px solid #444;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: none;
+  }
+
+  .topic-head {
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+  }
+
+  .topic-no {
+    min-width: 50px;
+    color: #333;
+    font-size: 35pt;
+  }
+
+  .topic h2,
+  .topic-kicker {
+    color: #111;
+  }
+
+  .topic-kicker {
+    font-size: 8pt;
+  }
+
+  .one-liner {
+    margin-bottom: 12px;
+    font-size: 13pt;
+  }
+
+  .one-liner mark {
+    background: none;
+  }
+
+  .two-col,
+  .two-col.even {
+    display: block;
+  }
+
+  .two-col > * + * {
+    margin-top: 11px;
+  }
+
+  .two-col .code-card + .stack,
+  .two-col .stack + .code-card {
+    margin-top: 11px;
+  }
+
+  .code-card {
+    border: 1px solid #555;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .code-head {
+    color: #555;
+    border-bottom: 1px solid #bbb;
+    background: #eee;
+  }
+
+  .code-dots {
+    display: none;
+  }
+
+  .code-card pre,
+  .exam-panel .code-card pre,
+  .method-card .code-card pre {
+    padding: 8px 10px;
+    color: #111;
+    font-size: 8.7pt;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  :not(pre) > code {
+    color: #111;
+    background: #eee;
+  }
+
+  .tip,
+  .method-card,
+  .anchor-step,
+  .symptom-item,
+  .demo-result,
+  .result-box,
+  .box-lab,
+  .font-lab,
+  .font-preview,
+  .font-css-card,
+  .fixed-lab,
+  .fixed-frame,
+  .fixed-caption,
+  .float-lab,
+  .float-stage,
+  .method-grid,
+  .form-demo,
+  .link-demo {
+    background: #fff !important;
+    color: #111 !important;
+    box-shadow: none;
+  }
+
+  .link-demo a {
+    color: #111;
+    font-size: 14pt;
+  }
+
+  .form-demo {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+
+  .demo-result,
+  .result-output,
+  .result-tip,
+  .demo-result h4 {
+    color: #111 !important;
+  }
+
+  .form-demo .demo-result {
+    display: none;
+  }
+
+  .box-lab-grid {
+    display: block;
+  }
+
+  .box-visual {
+    min-height: 0;
+    padding: 12px;
+    border: 0;
+    border-bottom: 1px solid #bbb;
+  }
+
+  .font-preview {
+    background: #fff;
+    min-height: 0;
+  }
+
+  .font-css-card {
+    color: #111 !important;
+    border-top: 1px solid #bbb;
+  }
+
+  .font-css-label {
+    color: #555;
+  }
+
+  .fixed-frame {
+    height: 230px;
+    border-bottom: 1px solid #bbb;
+  }
+
+  .fixed-lab,
+  .float-lab {
+    break-inside: avoid;
+  }
+
+  .exam-section,
+  .quiz-shell {
+    color: #111;
+    background: #fff !important;
+    border: 1px solid #aaa;
+    border-radius: 0;
+    box-shadow: none;
+    margin-top: 16px;
+    padding: 16px;
+  }
+
+  .exam-section::before,
+  .quiz-shell::before {
+    display: none;
+  }
+
+  .exam-section .section-kicker,
+  .exam-section .section-head h2,
+  .exam-section .section-head p,
+  .exam-panel h3,
+  .exam-panel > p,
+  .quiz-intro h2,
+  .quiz-intro p,
+  .quiz-intro .section-kicker {
+    color: #111;
+  }
+
+  .exam-grid {
+    display: block;
+  }
+
+  .exam-panel {
+    margin-top: 9px;
+    padding: 8px;
+    border: 1px solid #aaa;
+    background: #fff;
+  }
+
+  .exam-panel .code-card {
+    background: #fff;
+    border: 1px solid #999;
+  }
+
+  .exam-panel .code-head {
+    background: #eee;
+  }
+
+  .exam-steps li,
+  .exam-steps li::before {
+    color: #111;
+    background: #eee;
+  }
+
+  .exam-check {
+    border: 1px solid #aaa;
+    background: #fff;
+    break-inside: avoid;
+  }
+
+  .exam-check h3,
+  .checklist li,
+  .checklist strong {
+    color: #111;
+  }
+
+  .errata {
+    border: 1px solid #999;
+    background: #fff;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .errata-icon {
+    color: #111;
+    background: #eee;
+  }
+
+  .errata-card {
+    border-color: #bbb;
+    background: #fff;
+  }
+
+  .site-footer {
+    padding-top: 15px;
+  }
+
+  .footer-wish {
+    text-align: left;
+  }
+
+  .back-top,
+  .no-print {
+    display: none !important;
+  }
+}
+
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-top">
+      <a class="brand" href="#top" aria-label="阿灯的 HTML 复习手账，回到顶部">
+        <span class="brand-lamp" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <path d="M24 38c-4-4-7-9-7-15 0-8 6-14 15-14s15 6 15 14c0 6-3 11-7 15-2 2-3 4-3 7H27c0-3-1-5-3-7Z" fill="#fbd36b" stroke="#fff4d7" stroke-width="3"/>
+            <path d="M27 51h10M29 57h6" stroke="#fff4d7" stroke-width="3" stroke-linecap="round"/>
+            <path d="M32 22v12M26 28l6 6 6-6" stroke="#9b5625" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>阿灯的复习手账</span>
+      </a>
+      <nav class="hero-links" aria-label="快捷入口">
+        <a href="#map">考点地图</a>
+        <a href="#exam">操作题串联</a>
+        <a href="#errata">答案校对</a>
+        <a href="#quiz">考前小测</a>
+      </nav>
+    </div>
+
+    <div class="hero-main">
+      <div class="hero-copy">
+        <p class="eyebrow">HTML + CSS · 期末复习整合</p>
+        <h1>把八个考点，<br><span class="hl">一次点通。</span></h1>
+        <p class="hero-lead">不是把八份笔记再抄一遍，而是按 <strong>标签 → 盒子 → 布局 → 整页</strong> 的顺序，把散落在课堂截图里的重点，接成一张能直接带上考场的地图。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#map">先看考点地图 <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-ghost" href="#quiz">直接刷 16 道小测 <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-meta" aria-label="复习手账包含的内容">
+          <span>8 个核心考点</span>
+          <span>4 个可动手的演示</span>
+          <span>1 套操作题骨架</span>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <span class="art-orbit"></span>
+        <span class="art-chip chip-link">a:hover { color: #ffd166; }</span>
+        <span class="art-chip chip-float">float: left;</span>
+        <span class="art-chip chip-fixed">position: fixed;</span>
+        <div class="art-glow">
+          <div class="bulb-card">
+            <svg viewBox="0 0 180 180" fill="none">
+              <path d="M39 70l-10-7M141 70l10-7M90 14V5M28 104H18M152 104h10" stroke="#9a5b29" stroke-width="5" stroke-linecap="round" opacity=".56"/>
+              <path d="M90 23c-28 0-47 20-47 47 0 18 8 31 20 41 7 6 12 13 14 22h26c2-9 7-16 14-22 12-10 20-23 20-41 0-27-19-47-47-47Z" fill="#fff9e9" stroke="#233330" stroke-width="6" stroke-linejoin="round"/>
+              <path d="M74 139h32l-4 9H78l-4-9Z" fill="#e4b458" stroke="#233330" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M78 156h24M82 164h16" stroke="#233330" stroke-width="5" stroke-linecap="round"/>
+              <path d="M67 77c6-12 14-19 23-19s17 7 23 19" stroke="#dd6444" stroke-width="6" stroke-linecap="round"/>
+              <path d="M84 73l-6 20h12l-6 22 18-29h-13l7-13Z" fill="#f4b942" stroke="#233330" stroke-width="3.5" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="art-note">
+          先结构，后样式。
+          <small>布局卡住先查两件事：宽度够不够？浮动清了没？</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="exam-strip" aria-label="模拟卷结构和操作题主线">
+      <span class="strip-title">模拟卷怎么考</span>
+      <span class="strip-item"><b>20 道单选 × 2 分 = 40 分</b></span>
+      <span class="strip-item">＋</span>
+      <span class="strip-item"><b>1 道操作题 = 60 分</b></span>
+      <span class="strip-arrow">div 搭架子 → float 排左右 → 表单收内容</span>
+    </div>
+  </div>
+</header>
+
+<nav class="course-nav" id="courseNav" aria-label="八个考点快速跳转">
+  <div class="course-nav-inner">
+    <span class="nav-mini"><i aria-hidden="true"></i>考点速跳</span>
+    <a class="cn-link" href="#map">地图</a>
+    <a class="cn-link" href="#s-a">01 a</a>
+    <a class="cn-link" href="#s-anchor">02 锚点</a>
+    <a class="cn-link" href="#s-form">03 表单</a>
+    <a class="cn-link" href="#s-div">04 div</a>
+    <a class="cn-link" href="#s-font">05 字体</a>
+    <a class="cn-link" href="#s-fixed">06 fixed</a>
+    <a class="cn-link" href="#s-float">07 float</a>
+    <a class="cn-link" href="#s-clear">08 清浮动</a>
+    <a class="cn-link" href="#quiz">小测</a>
+    <span class="nav-progress" aria-live="polite">
+      <span id="progressLabel">已掌握 0 / 8</span>
+      <span class="progress-track" aria-hidden="true"><i id="progressFill"></i></span>
+    </span>
+  </div>
+</nav>
+
+<main class="page" id="main">
+  <section id="map" aria-labelledby="map-title">
+    <div class="section-head">
+      <p class="section-kicker">Study Map · 先看全局</p>
+      <h2 id="map-title">八个考点，一张地图</h2>
+      <p>点击卡片直接到对应小节。每学完一个，点小节右上角的「标记已掌握」。</p>
+      <button class="map-reset" id="resetProgress" type="button" disabled>清空掌握记录</button>
+    </div>
+
+    <div class="map-grid">
+      <a class="map-card" href="#s-a" data-topic="a" style="--accent:#d95f40;--accent-soft:#fff0e7">
+        <div class="map-card-top"><span class="map-num">01 / LINK</span><span class="map-done">✓ 已掌握</span></div>
+        <span class="map-glyph" aria-hidden="true">&lt;a&gt;</span>
+        <h3>a 标签</h3>
+        <p>去哪儿、在哪儿打开，一眼分清。</p>
+        <div class="map-foot"><span>href · target</span><span class="map-arrow" aria-hidden="true">↗</span></div>
+      </a>
+      <a class="map-card" href="#s-anchor" data-topic="anchor" style="--accent:#1f8378;--accent-soft:#e5f4ef">
+        <div class="map-card-top"><span class="map-num">02 / ANCHOR</span><span class="map-done">✓ 已掌握</span></div>
+        <span class="map-glyph" aria-hidden="true">#top</span>
+        <h3>锚点跳转</h3>
+        <p>一块门牌，加一根 # 传送线。</p>
+        <div class="map-foot"><span>name / id · #</span><span class="map-arrow" aria-hidden="true">↗</span></div>
+      </a>
+      <a class="map-card" href="#s-form" data-topic="form" style="--accent:#3e71b2;--accent-soft:#e9f1fa">
+        <div class="map-card-top"><span class="map-num">03 / FORM</span><span class="map-done">✓ 已掌握</span></div>
+        <span class="map-glyph" aria-hidden="true">form</span>
+        <h3>表单</h3>
+        <p>外壳、组件、提交，别再认错。</p>
+        <div class="map-foot"><span>input · label · required</span><span class="map-arrow" aria-hidden="true">↗</span></div>
+      </a>
+      <a class="map-card" href="#s-div" data-topic="div" style="--accent:#b2731a;--accent-soft:#fbf0d9">
+        <div class="map-card-top"><span class="map-num">04 / BOX</span><span class="map-done">✓ 已掌握</span></div>
+        <span class="map-glyph" aria-hidden="true">div</span>
+        <h3>div 与盒模型</h3>
+        <p>div 搭骨架，盒模型算宽高。</p>
+        <div class="map-foot"><span>width · padding · border</span><span class="map-arrow" aria-hidden="true">↗</span></div>
+      </a>
+      <a class="map-card" href="#s-font" data-topic="font" style="--accent:#ad4e76;--accent-soft:#fae9f0">
+        <div class="map-card-top"><span class="map-num">05 / TYPE</span><span class="map-done">✓ 已掌握</span></div>
+        <span class="map-glyph" aria-hidden="true">Aa</span>
+        <h3>字体样式</h3>
+        <p>字体、字号、颜色、行距，CSS 说了算。</p>
+        <div class="map-foot"><span>font-* · text-*</span><span class="map-arrow" aria-hidden="true">↗</span></div>
+      </a>
+      <a class="map-card" href="#s-fixed" data-topic="fixed" style="--accent:#6b4caf;--accent-soft:#efeafb">
+        <div class="map-card-top"><span class="map-num">06 / FIXED</span><span class="map-done">✓ 已掌握</span></div>
+        <span class="map-glyph" aria-hidden="true">fixed</span>
+        <h3>固定定位</h3>
+        <p>钉在浏览器窗口上，滚页它不动。</p>
+        <div class="map-foot"><span>position: fixed</span><span class="map-arrow" aria-hidden="true">↗</span></div>
+      </a>
+      <a class="map-card" href="#s-float" data-topic="float" style="--accent:#2f8360;--accent-soft:#e5f5ec">
+        <div class="map-card-top"><span class="map-num">07 / FLOAT</span><span class="map-done">✓ 已掌握</span></div>
+        <span class="map-glyph" aria-hidden="true">float</span>
+        <h3>float 浮动</h3>
+        <p>左一个右一个，把页面排开。</p>
+        <div class="map-foot"><span>float: left / right</span><span class="map-arrow" aria-hidden="true">↗</span></div>
+      </a>
+      <a class="map-card" href="#s-clear" data-topic="clear" style="--accent:#9a5a45;--accent-soft:#f8ebe4">
+        <div class="map-card-top"><span class="map-num">08 / CLEAR</span><span class="map-done">✓ 已掌握</span></div>
+        <span class="map-glyph" aria-hidden="true">clear</span>
+        <h3>清除浮动</h3>
+        <p>父盒子塌了？把它重新撑起来。</p>
+        <div class="map-foot"><span>clear: both</span><span class="map-arrow" aria-hidden="true">↗</span></div>
+      </a>
+    </div>
+
+    <div class="basics" aria-label="顺手补充的基础知识">
+      <p class="basics-title">顺手带上<small>模拟卷选择题爱问，做操作题也必须会。</small></p>
+      <ul class="basics-list">
+        <li><strong>外部样式表</strong>写在 <code>&lt;head&gt;</code> 里：<code>&lt;link rel="stylesheet" href="css/index.css"&gt;</code></li>
+        <li><strong>常见选择器</strong><code>.class</code> 选类，<code>#id</code> 选唯一标识；优先级：<code>#id &gt; .class &gt; 标签 &gt; *</code></li>
+        <li><strong>两种注释不一样</strong>CSS 用 <code>/* 注释 */</code>；HTML 用 <code>&lt;!-- 注释 --&gt;</code></li>
+        <li><strong>去掉默认样子</strong>去小圆点：<code>ul { list-style: none; }</code>；去下划线：<code>a { text-decoration: none; }</code></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       01 · a 标签
+       ========================================================= -->
+  <article class="topic" id="s-a" data-topic="a" style="--accent:#d95f40;--accent-soft:#fff0e7" aria-labelledby="title-a">
+    <header class="topic-head">
+      <div class="topic-title">
+        <span class="topic-no" aria-hidden="true">01</span>
+        <div>
+          <p class="topic-kicker">超链接 · 带你去别处</p>
+          <h2 id="title-a">a 标签</h2>
+        </div>
+      </div>
+      <button class="master-btn" type="button" data-master="a" aria-pressed="false"><span class="tick" aria-hidden="true">✓</span><span class="master-label">标记已掌握</span></button>
+    </header>
+
+    <p class="one-liner"><mark>href</mark> 决定去哪儿，<mark>target</mark> 决定在哪儿开；夹在中间的“百度”才是你点的那一下。</p>
+
+    <div class="two-col">
+      <div class="stack">
+        <div>
+          <h3 class="block-title">先拆一个链接</h3>
+          <div class="code-card">
+            <div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>HTML</span><button class="copy-btn" type="button" data-copy>复制</button></div>
+            <pre><code>&lt;!-- _blank：在新窗口 / 新标签页打开 --&gt;
+&lt;a href="https://www.baidu.com" target="_blank"&gt;百度&lt;/a&gt;
+
+&lt;!-- _self：在当前窗口打开，也是默认值 --&gt;
+&lt;a href="index.html" target="_self"&gt;回首页&lt;/a&gt;</code></pre>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table aria-label="a 标签的 href 和 target 属性">
+            <thead><tr><th>属性</th><th>作用</th><th>常见写法</th></tr></thead>
+            <tbody>
+              <tr><td><code>href</code></td><td>链接的目标地址，<strong>必须有</strong>；决定点完去哪儿。</td><td>完整网址、<code>index.html</code>、<code>#top</code></td></tr>
+              <tr><td><code>target</code></td><td>在哪儿打开链接。</td><td><code>_self</code> 当前窗口（默认）<br><code>_blank</code> 新窗口 / 新标签页</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="code-note">href 可以写<span>绝对地址</span>（带 https:// 的完整网址），也可以写相对路径（同文件夹的 index.html）。</p>
+      </div>
+
+      <div class="stack">
+        <div>
+          <h3 class="block-title">去掉下划线，再加一点悬停反应</h3>
+          <div class="code-card">
+            <div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>CSS</span><button class="copy-btn" type="button" data-copy>复制</button></div>
+            <pre><code>.nav a {
+  color: #f4ecff;
+  font-size: 18px;
+  text-decoration: none;   /* 去掉链接下划线 */
+}
+
+.nav a:hover {
+  color: #ffd166;          /* 鼠标悬停：变色 */
+  font-size: 26px;         /* 操作题常同时要求变字号 */
+}</code></pre>
+          </div>
+        </div>
+
+        <div>
+          <div class="link-demo" role="group" aria-label="悬停效果演示：首页、报名表、回顶部">
+            <a href="#s-a">首页</a>
+            <a href="#s-form">报名表</a>
+            <a href="#top">回顶部</a>
+          </div>
+          <p class="code-note">这段样式正在本页真实运行：把鼠标放到文字上，它会变成 26px 的暖黄色。</p>
+        </div>
+
+        <div>
+          <h3 class="block-title">四个伪类，先认脸</h3>
+          <ul class="pseudo-list">
+            <li><code>a:link</code><span>还没访问过</span></li>
+            <li><code>a:visited</code><span>已经访问过</span></li>
+            <li><code>a:hover</code><span>鼠标悬停</span></li>
+            <li><code>a:active</code><span>鼠标按下的那一刻</span></li>
+          </ul>
+          <p class="order-note">建议书写顺序：<code>:link</code> → <code>:visited</code> → <code>:hover</code> → <code>:active</code>。课件特别提醒：hover 要写在 link、visited 后面。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip warn"><span class="tip-label">易错</span><strong>href</strong> 不是 herf，<strong>_blank</strong> 的开头是下划线；下划线样式归 CSS 管，写 <code>text-decoration: none;</code>，不是把 <code>&lt;a&gt;</code> 标签删掉。只写 <code>&lt;a&gt;百度&lt;/a&gt;</code> 没有 href，就只是普通文字。</div>
+  </article>
+
+  <!-- =========================================================
+       02 · 锚点
+       ========================================================= -->
+  <article class="topic" id="s-anchor" data-topic="anchor" style="--accent:#1f8378;--accent-soft:#e5f4ef" aria-labelledby="title-anchor">
+    <header class="topic-head">
+      <div class="topic-title">
+        <span class="topic-no" aria-hidden="true">02</span>
+        <div>
+          <p class="topic-kicker">页内传送门 · 同一页瞬间到达</p>
+          <h2 id="title-anchor">锚点</h2>
+        </div>
+      </div>
+      <button class="master-btn" type="button" data-master="anchor" aria-pressed="false"><span class="tick" aria-hidden="true">✓</span><span class="master-label">标记已掌握</span></button>
+    </header>
+
+    <p class="one-liner">先给目的地装一块<mark>门牌</mark>（<code>name</code> 或 <code>id</code>），再用 <code>href="#门牌"</code> 这根传送线跳过去。</p>
+
+    <div class="two-col">
+      <div class="stack">
+        <div>
+          <h3 class="block-title">同页锚点：两步配对</h3>
+          <div class="code-card">
+            <div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>HTML</span><button class="copy-btn" type="button" data-copy>复制</button></div>
+            <pre><code>&lt;!-- 1. 目的地：课件里用 a 的 name 当门牌 --&gt;
+&lt;a name="top"&gt;页面顶部&lt;/a&gt;
+
+&lt;!-- 2. 传送门：href 的 # 后面要写对门牌 --&gt;
+&lt;a href="#top"&gt;回到顶部&lt;/a&gt;
+
+&lt;!-- 现在更常用：任意元素都可以用 id 当门牌 --&gt;
+&lt;h2 id="signup"&gt;报名须知&lt;/h2&gt;
+&lt;a href="#signup"&gt;去看报名须知&lt;/a&gt;</code></pre>
+          </div>
+        </div>
+
+        <div class="tip"><span class="tip-label">两种门牌都认识</span><code>name="top"</code> 是课件写法，考试照写没问题；<code>id="top"</code> 是现代常用写法。选一种用，关键是 <strong>href 的 # 后面和门牌值一模一样</strong>。</div>
+      </div>
+
+      <div class="stack">
+        <div>
+          <h3 class="block-title">三步不出错</h3>
+          <div class="anchor-steps">
+            <div class="anchor-step"><b>STEP 1</b><strong>放门牌</strong><span>目标处写 <code>name="top"</code> 或 <code>id="top"</code></span></div>
+            <div class="anchor-step"><b>STEP 2</b><strong>写传送门</strong><span>链接写 <code>href="#top"</code>，<code>#</code> 不能省</span></div>
+            <div class="anchor-step"><b>STEP 3</b><strong>对名字</strong><span>两边拼写、大小写完全一致</span></div>
+          </div>
+          <div class="route-diagram" aria-label="锚点配对示意：href 的值 #top 指向 name 或 id 为 top 的位置">
+            <span class="route-pill">href="#top"</span><span class="route-line" aria-hidden="true"></span><span class="route-pill strong">name="top" / id="top"</span>
+          </div>
+          <a class="anchor-try" href="#s-form">点我试一次：跳到 03 表单 <span aria-hidden="true">↓</span></a>
+          <p class="code-note">点下去的一瞬间，看地址栏末尾多出了 <code>#s-form</code>——这就是本页真实在用的同页锚点。</p>
+        </div>
+        <div class="tip"><span class="tip-label">加分认识</span>跨页面也能定位：<code>&lt;a href="news.html#part2"&gt;</code>，先打开 news.html，再跳到它里面 id 或 name 为 part2 的位置。</div>
+      </div>
+    </div>
+
+    <div class="tip warn"><span class="tip-label">易错</span>写 <code>href="top"</code> 没带 <code>#</code>，浏览器会去找一个叫 top 的文件，而不是找锚点；门牌写 <code>name="top"</code>，链接却写 <code>href="#top1"</code>，也对不上。同一个 <code>id</code> 不要在全页重复。</div>
+  </article>
+
+  <!-- =========================================================
+       03 · 表单
+       ========================================================= -->
+  <article class="topic" id="s-form" data-topic="form" style="--accent:#3e71b2;--accent-soft:#e9f1fa" aria-labelledby="title-form">
+    <header class="topic-head">
+      <div class="topic-title">
+        <span class="topic-no" aria-hidden="true">03</span>
+        <div>
+          <p class="topic-kicker">表单 · 把信息收进来</p>
+          <h2 id="title-form">表单</h2>
+        </div>
+      </div>
+      <button class="master-btn" type="button" data-master="form" aria-pressed="false"><span class="tick" aria-hidden="true">✓</span><span class="master-label">标记已掌握</span></button>
+    </header>
+
+    <p class="one-liner"><code>form</code> 是外壳，<code>input</code> / <code>select</code> / <code>textarea</code> 是里面的组件；<mark>name 管提交，id 管 label 找谁</mark>。</p>
+
+    <div class="two-col">
+      <div>
+        <h3 class="block-title">一张最常考的表单骨架</h3>
+        <div class="code-card">
+          <div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>HTML</span><button class="copy-btn" type="button" data-copy>复制</button></div>
+          <pre><code>&lt;form action="#" method="post"&gt;
+  &lt;label for="name"&gt;姓名&lt;/label&gt;
+  &lt;input type="text" id="name" name="name" required&gt;
+
+  &lt;label for="email"&gt;邮箱&lt;/label&gt;
+  &lt;input type="email" id="email" name="email"
+         required placeholder="name@example.com"&gt;
+
+  &lt;button type="submit"&gt;立即报名&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+        </div>
+        <p class="code-note">操作题里的四个输入框、圆角按钮，基本都是这段结构换字段名和样式。</p>
+      </div>
+
+      <div>
+        <h3 class="block-title">先分清属性</h3>
+        <div class="table-wrap">
+          <table class="table-compact" aria-label="表单常用属性">
+            <thead><tr><th>属性</th><th>一句话记住</th></tr></thead>
+            <tbody>
+              <tr><td><code>action</code></td><td>提交到哪个地址（处理程序）；练习常写 <code>#</code>。</td></tr>
+              <tr><td><code>method</code></td><td><code>get</code>：数据拼在 URL 上，地址栏看得到；<code>post</code>：数据放在请求体里，不出现在地址栏。</td></tr>
+              <tr><td><code>name</code></td><td>form 的 name 是表单名；input 的 name 是提交时的字段名；一组 radio 靠相同的 name 成组。</td></tr>
+              <tr><td><code>id</code></td><td>元素的唯一标识；<code>label for</code> 找的就是它。</td></tr>
+              <tr><td><code>required</code></td><td>必填；空着提交会被浏览器拦下并提示。</td></tr>
+              <tr><td><code>placeholder</code></td><td>灰色提示文字，不是默认值；一输入就消失。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="block-title spaced-top">其他控件速查：看到名字，知道是谁</h3>
+    <div class="table-wrap">
+      <table aria-label="常用表单控件写法与要点">
+        <thead><tr><th>要做什么</th><th>怎么写</th><th>关键点</th></tr></thead>
+        <tbody>
+          <tr><td>单行文本</td><td><code>&lt;input type="text" name="name"&gt;</code></td><td>姓名、学院、班级都用它。</td></tr>
+          <tr><td>密码框</td><td><code>&lt;input type="password" name="pwd"&gt;</code></td><td>输入时显示成圆点，只是遮挡；不是“加密”。</td></tr>
+          <tr><td>单选按钮</td><td><code>&lt;input type="radio" name="sex" value="男"&gt;</code></td><td><strong>同一组 name 相同</strong>，value 不同；一组里只能选一个。</td></tr>
+          <tr><td>复选框</td><td><code>&lt;input type="checkbox" name="hobby" value="读书"&gt;</code></td><td>可以同时勾多个；每个选项的 name 可以各自不同。</td></tr>
+          <tr><td>下拉列表</td><td><code>&lt;select name="city"&gt;&lt;option value="nn"&gt;南宁&lt;/option&gt;&lt;/select&gt;</code></td><td><code>select</code> 包住若干 <code>option</code>；提交的是被选项的 value。</td></tr>
+          <tr><td>多行文本</td><td><code>&lt;textarea name="msg" rows="5" cols="40"&gt;默认文字&lt;/textarea&gt;</code></td><td><strong>成对标签</strong>，默认文字写中间，不用 value；常用 rows、cols、required、readonly（只读）。</td></tr>
+          <tr><td>提交 / 重置</td><td><code>&lt;input type="submit" value="提交"&gt;</code><br><code>&lt;input type="reset" value="重置"&gt;</code></td><td>submit 提交表单；reset 把控件恢复到默认值。按钮上的字用 value。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pill-row" aria-label="认识即可的其他 input 类型">
+      <span class="pill accent">认识即可</span>
+      <span class="pill">button 普通按钮</span>
+      <span class="pill">file 文件</span>
+      <span class="pill">hidden 隐藏域</span>
+      <span class="pill">date 日期</span>
+      <span class="pill">number 数字</span>
+      <span class="pill">search 搜索</span>
+      <span class="pill">color 颜色</span>
+      <span class="pill">range 范围</span>
+    </div>
+
+    <h3 class="block-title spaced-top">动手试：填一遍，看浏览器要提交什么</h3>
+    <div class="form-demo">
+      <form class="demo-form" id="demoForm" action="#" method="post" autocomplete="off">
+        <div class="f-row">
+          <label for="demo-name">称呼<span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="demo-name" name="name" placeholder="比如：小灯" required>
+        </div>
+        <div class="f-row">
+          <label for="demo-email">邮箱<span class="req" aria-hidden="true">*</span></label>
+          <input type="email" id="demo-email" name="email" placeholder="name@example.com" required>
+        </div>
+        <div class="f-row">
+          <span class="f-label" id="demo-focus-label">最想加练<span class="req" aria-hidden="true">*</span></span>
+          <div class="choices" role="radiogroup" aria-labelledby="demo-focus-label">
+            <label><input type="radio" name="focus" value="布局" required> 布局</label>
+            <label><input type="radio" name="focus" value="表单"> 表单</label>
+            <label><input type="radio" name="focus" value="字体"> 字体</label>
+          </div>
+        </div>
+        <div class="f-row">
+          <label for="demo-font">偏爱字体</label>
+          <select id="demo-font" name="fontChoice">
+            <option value="宋体">宋体</option>
+            <option value="微软雅黑">微软雅黑</option>
+            <option value="楷体">楷体</option>
+          </select>
+        </div>
+        <div class="f-row">
+          <label for="demo-message">留句话</label>
+          <textarea id="demo-message" name="message" rows="2" placeholder="选填：给考前的自己留一句话"></textarea>
+        </div>
+        <div class="form-actions">
+          <button class="btn-submit" type="submit">交卷，看看提交了什么</button>
+          <button class="btn-reset" type="reset">清空</button>
+        </div>
+      </form>
+
+      <div class="demo-result" aria-label="表单提交内容预览">
+        <h4>浏览器准备提交的内容</h4>
+        <pre class="result-output is-empty" id="formResult">填好上面的表单，点“交卷”看看。
+
+这里只是本地演示，不会把内容发到网络。</pre>
+        <p class="result-tip">如果空着必填项或邮箱格式不对，浏览器会先拦住你——这就是 required 和 type="email" 在起作用。</p>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-top:17px">
+      <div class="tip"><span class="tip-label">label 的对应关系</span><code>&lt;label for="email"&gt;</code> 的 <strong>for</strong> 要等于 <code>&lt;input id="email"&gt;</code> 的 <strong>id</strong>。这样点“邮箱”两个字，光标也会跑进输入框。</div>
+      <div class="tip warn"><span class="tip-label">操作题最爱扣分</span>输入框和按钮的字体<strong>不会乖乖继承 body</strong>，要直接给它们写 <code>font-family: "宋体"; font-size: 20px;</code>；每个 input 都要检查 <code>name</code>、<code>id</code>、<code>required</code>，按钮上的字别写错。</div>
+    </div>
+  </article>
+
+  <!-- =========================================================
+       04 · div 与盒模型
+       ========================================================= -->
+  <article class="topic" id="s-div" data-topic="div" style="--accent:#b2731a;--accent-soft:#fbf0d9" aria-labelledby="title-div">
+    <header class="topic-head">
+      <div class="topic-title">
+        <span class="topic-no" aria-hidden="true">04</span>
+        <div>
+          <p class="topic-kicker">div 与盒模型 · 先把骨架搭稳</p>
+          <h2 id="title-div">div 与盒模型</h2>
+        </div>
+      </div>
+      <button class="master-btn" type="button" data-master="div" aria-pressed="false"><span class="tick" aria-hidden="true">✓</span><span class="master-label">标记已掌握</span></button>
+    </header>
+
+    <p class="one-liner"><code>div</code> 默认是<mark>块级容器</mark>，不给样式就独占一行；给它宽高、内外边距、边框，就变成了排版用的盒子。</p>
+
+    <div class="two-col">
+      <div>
+        <h3 class="block-title">div：专门拿来做布局的“收纳盒”</h3>
+        <p class="copy-text"><strong>默认身份：</strong>block 块级元素，上下排列，能设宽高。本身没有样式，要靠 <code>class</code> 或 <code>id</code> 写 CSS。</p>
+        <div class="code-card">
+          <div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>HTML · 嵌套结构</span><button class="copy-btn" type="button" data-copy>复制</button></div>
+          <pre><code>&lt;div class="header"&gt;顶部导航&lt;/div&gt;
+
+&lt;div class="main"&gt;
+  &lt;div class="form-card"&gt;报名表单&lt;/div&gt;
+  &lt;div class="poster"&gt;海报&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="footer"&gt;页脚&lt;/div&gt;</code></pre>
+        </div>
+        <ul class="plain-list" style="margin-top:13px">
+          <li><strong>class</strong> 可以重复用，CSS 用 <code>.类名</code>；<strong>id</strong> 全页唯一，CSS 用 <code>#名字</code>。</li>
+          <li>div 可以一层套一层：页面 → 版心 → 模块 → 表单里的每一行。</li>
+          <li>页面别用表格硬排，课件的套路是 <strong>div + CSS</strong>。</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="block-title">CSS：给盒子宽高、边距和边框</h3>
+        <div class="code-card">
+          <div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>CSS</span><button class="copy-btn" type="button" data-copy>复制</button></div>
+          <pre><code>* {                 /* 统一清掉默认的边距 */
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.wrap {             /* 版心：固定宽度，水平居中 */
+  width: 1200px;
+  margin: 0 auto;
+}
+
+.card {
+  width: 300px;
+  height: 180px;
+  padding: 10px;
+  border: 2px solid #2d746b;
+  border-radius: 12px;
+  background-color: #fffaf1;
+}</code></pre>
+        </div>
+        <div class="tip"><span class="tip-label">四个值的方向</span>顺时针：<strong>上 → 右 → 下 → 左</strong>。写两个值就是“上下、左右”：<code>padding: 10px 20px;</code> 表示上下 10px、左右 20px。让固定宽度的块水平居中，用 <code>margin: 0 auto;</code>，不是 <code>text-align: center;</code>；<code>padding</code> 也不能写 auto。</div>
+      </div>
+    </div>
+
+    <h3 class="block-title spaced-top">盒模型：width 到底算到哪一层？</h3>
+    <div class="box-lab" id="boxLab">
+      <div class="box-lab-grid">
+        <div class="box-visual">
+          <div>
+            <ul class="box-legend" aria-label="盒模型颜色图例">
+              <li><i class="swatch swatch-margin"></i>margin 外边距（不计入）</li>
+              <li><i class="swatch swatch-border"></i>border 边框</li>
+              <li><i class="swatch swatch-padding"></i>padding 内边距</li>
+              <li><i class="swatch swatch-content"></i>content 内容</li>
+            </ul>
+            <div class="bm-margin">
+              <div class="bm-border" id="bmBox">
+                <div class="bm-content" id="bmContent">内容 200px</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="box-controls">
+          <div class="box-mode" role="group" aria-label="盒模型计算模式">
+            <button class="seg-btn is-active" type="button" data-box-mode="content-box" aria-pressed="true">content-box</button>
+            <button class="seg-btn" type="button" data-box-mode="border-box" aria-pressed="false">border-box</button>
+          </div>
+          <label class="slider-row" for="bmWidth">
+            <span class="slider-label"><span><code>width</code> 声明的宽度</span><output id="bmWidthOut" for="bmWidth">200px</output></span>
+            <input id="bmWidth" type="range" min="120" max="300" step="5" value="200">
+          </label>
+          <label class="slider-row" for="bmPadding">
+            <span class="slider-label"><span><code>padding</code> 四边内边距</span><output id="bmPaddingOut" for="bmPadding">10px</output></span>
+            <input id="bmPadding" type="range" min="0" max="24" step="1" value="10">
+          </label>
+          <label class="slider-row" for="bmBorder">
+            <span class="slider-label"><span><code>border</code> 四边边框</span><output id="bmBorderOut" for="bmBorder">2px</output></span>
+            <input id="bmBorder" type="range" min="0" max="8" step="1" value="2">
+          </label>
+          <div class="box-presets" aria-label="模拟卷示例">
+            <button class="preset-btn" type="button" data-box-preset="content">卷三例：200 / 10 / 2</button>
+            <button class="preset-btn" type="button" data-box-preset="border">卷四例：300 / 20 / 5</button>
+          </div>
+          <div class="box-result" aria-label="盒模型计算结果">
+            <p class="box-result-label"><span>边框盒总宽（border-box）</span><strong id="bmTotal">224px</strong></p>
+            <p class="box-formula" id="bmFormula">总宽 = 200 + 10×2 + 2×2 = 224px</p>
+            <p class="box-sub" id="bmSub">默认 content-box：width 只算内容区，padding 和 border 要另外加。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-top:17px">
+      <div class="tip"><span class="tip-label">默认 content-box</span>边框盒总宽 = <strong>width + 左右 padding + 左右 border</strong>。例：<code>width: 200px; padding: 10px; border: 2px solid #000;</code> → 200 + 10×2 + 2×2 = <strong>224px</strong>。margin 永远在盒子外面，不算。</div>
+      <div class="tip warn"><span class="tip-label">border-box 更省心</span>宽高<strong>包含 content + padding + border</strong>，margin 仍不算。例：<code>width: 300px; padding: 20px; border: 5px solid #000;</code> → 内容区 = 300 − 20×2 − 5×2 = <strong>250px</strong>。操作题答案里的 <code>* { box-sizing: border-box; }</code> 就是为了让写的宽高等于实际占地。</div>
+    </div>
+    <div class="tip warn"><span class="tip-label">边框不显示？</span><code>border</code> 简写三样都要有：线宽、线型、颜色，例如 <code>border: 2px solid #c9b6ef;</code>。只写 <code>border: 2px #ccc;</code> 缺了 solid，边框不会出来。</div>
+  </article>
+
+  <!-- =========================================================
+       05 · 字体样式
+       ========================================================= -->
+  <article class="topic" id="s-font" data-topic="font" style="--accent:#ad4e76;--accent-soft:#fae9f0" aria-labelledby="title-font">
+    <header class="topic-head">
+      <div class="topic-title">
+        <span class="topic-no" aria-hidden="true">05</span>
+        <div>
+          <p class="topic-kicker">字体样式 · 给文字化个妆</p>
+          <h2 id="title-font">字体与文字样式</h2>
+        </div>
+      </div>
+      <button class="master-btn" type="button" data-master="font" aria-pressed="false"><span class="tick" aria-hidden="true">✓</span><span class="master-label">标记已掌握</span></button>
+    </header>
+
+    <p class="one-liner">字体四件套：<code>font-family</code> 字体、<code>font-size</code> 字号、<code>font-style</code> 斜体、<code>font-weight</code> 粗细；<mark>文字颜色用 color，不是 font-color</mark>。</p>
+
+    <div class="two-col">
+      <div>
+        <h3 class="block-title">CSS 字体属性：最常考的都在这里</h3>
+        <div class="table-wrap">
+          <table class="table-compact" aria-label="CSS 字体属性表">
+            <thead><tr><th>想改什么</th><th>属性</th><th>常见值 / 例子</th></tr></thead>
+            <tbody>
+              <tr><td>字体</td><td><code>font-family</code></td><td><code>"宋体"</code>、<code>"微软雅黑", sans-serif</code></td></tr>
+              <tr><td>字号</td><td><code>font-size</code></td><td><code>20px</code>、<code>24pt</code></td></tr>
+              <tr><td>斜体</td><td><code>font-style</code></td><td><code>normal</code> 正常、<code>italic</code> / <code>oblique</code> 斜体</td></tr>
+              <tr><td>粗细</td><td><code>font-weight</code></td><td><code>normal</code>、<code>bold</code>（也用 400 / 700）</td></tr>
+              <tr><td>小型大写</td><td><code>font-variant</code></td><td><code>normal</code>、<code>small-caps</code>（认识）</td></tr>
+              <tr><td>文字颜色</td><td><code>color</code></td><td><code>#b9557b</code>、<code>red</code>、<code>rgb(0, 0, 255)</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="block-title">文字排版：别和字体属性混在一起</h3>
+        <div class="table-wrap">
+          <table class="table-compact" aria-label="CSS 文字排版属性表">
+            <thead><tr><th>属性</th><th>管什么</th><th>常见值</th></tr></thead>
+            <tbody>
+              <tr><td><code>text-align</code></td><td>行内内容的水平对齐</td><td><code>left</code> / <code>center</code> / <code>right</code> / <code>justify</code></td></tr>
+              <tr><td><code>text-decoration</code></td><td>文字装饰线</td><td><code>none</code> / <code>underline</code> / <code>overline</code> / <code>line-through</code></td></tr>
+              <tr><td><code>text-indent</code></td><td>首行缩进</td><td><code>2em</code></td></tr>
+              <tr><td><code>line-height</code></td><td>行高</td><td><code>36px</code> / <code>1.8</code></td></tr>
+              <tr><td><code>letter-spacing</code></td><td>字母（字）之间的间距</td><td><code>2px</code></td></tr>
+              <tr><td><code>word-spacing</code></td><td>单词之间的间距</td><td><code>4px</code></td></tr>
+              <tr><td><code>text-transform</code></td><td>英文大小写转换</td><td><code>uppercase</code> / <code>lowercase</code> / <code>capitalize</code></td></tr>
+              <tr><td><code>vertical-align</code></td><td>行内元素垂直方向对齐</td><td><code>middle</code> / <code>top</code> / <code>bottom</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="block-title spaced-top">字体实验室：拨一拨，看 CSS 怎么变</h3>
+    <div class="font-lab" id="fontLab">
+      <div class="font-preview">
+        <span class="preview-label">Live Preview · 实时预览</span>
+        <p id="fontPreview">灯下再读一遍，重点就亮了。</p>
+      </div>
+      <div class="font-controls">
+        <div class="font-control">
+          <label for="fontFamily"><code>font-family</code><span>选字体</span></label>
+          <select id="fontFamily">
+            <option value="songti">宋体</option>
+            <option value="yahei">微软雅黑</option>
+            <option value="kaiti">楷体</option>
+            <option value="dengxian">等线</option>
+          </select>
+        </div>
+        <div class="font-control">
+          <label for="fontSize"><code>font-size</code><span>字号</span><output id="fontSizeOut" for="fontSize">28px</output></label>
+          <input id="fontSize" type="range" min="16" max="46" step="1" value="28">
+        </div>
+        <div class="font-control">
+          <span class="control-label"><span><code>font-weight</code> / <code>font-style</code></span><span>粗细 / 斜体</span></span>
+          <div class="control-inline">
+            <label class="font-check"><input id="fontBold" type="checkbox" checked> 加粗 bold</label>
+            <label class="font-check"><input id="fontItalic" type="checkbox"> 斜体 italic</label>
+          </div>
+        </div>
+        <div class="font-control">
+          <label for="fontColor"><code>color</code><span>文字颜色</span><output id="fontColorOut" for="fontColor">#b9557b</output></label>
+          <div class="font-color-wrap"><input id="fontColor" type="color" value="#b9557b"></div>
+        </div>
+        <div class="font-control">
+          <label for="fontAlign"><code>text-align</code><span>对齐方式</span></label>
+          <select id="fontAlign">
+            <option value="left">left 左对齐</option>
+            <option value="center">center 居中</option>
+            <option value="right">right 右对齐</option>
+            <option value="justify">justify 两端对齐</option>
+          </select>
+        </div>
+        <div class="font-control">
+          <label for="fontDecoration"><code>text-decoration</code><span>装饰线</span></label>
+          <select id="fontDecoration">
+            <option value="none">none 不加线</option>
+            <option value="underline">underline 下划线</option>
+            <option value="line-through">line-through 删除线</option>
+            <option value="overline">overline 上划线</option>
+          </select>
+        </div>
+        <div class="font-control wide">
+          <label for="fontSpacing"><code>letter-spacing</code><span>字间距</span><output id="fontSpacingOut" for="fontSpacing">0px</output></label>
+          <input id="fontSpacing" type="range" min="0" max="6" step="1" value="0">
+        </div>
+      </div>
+      <div class="font-css-card" aria-label="当前预览对应的 CSS 代码">
+        <span class="font-css-label">你正在调的 CSS</span>
+        <code id="fontCss">p {
+  font-family: "宋体", SimSun, serif;
+  font-size: 28px;
+  font-style: normal;
+  font-weight: bold;
+  color: #b9557b;
+  text-align: left;
+  text-decoration: none;
+  letter-spacing: 0px;
+}</code>
+      </div>
+    </div>
+
+    <div class="tip"><span class="tip-label">课件里的旧标签，认识即可</span><code>&lt;font size="5" color="blue" face="隶书"&gt;文字&lt;/font&gt;</code>：<code>size</code> 取 1–7，<code>color</code> 管颜色，<code>face</code> 管字体。现在做页面统一用 CSS 写，别把两种写法混在一起。</div>
+
+    <div class="two-col" style="margin-top:14px">
+      <div class="tip warn"><span class="tip-label">不存在的属性</span>没有 <code>font-color</code>，也没有 <code>text-size</code>。文字颜色是 <code>color</code>，字号是 <code>font-size</code>，背景色是 <code>background-color</code>。</div>
+      <div class="tip warn"><span class="tip-label">输入框不继承？</span>很多浏览器里 <code>input</code>、<code>button</code> 不会自动继承 <code>body</code> 的字体。操作题要直接给它们写 <code>font-family: "宋体"; font-size: 20px;</code>。单行文字想垂直居中，可让 <code>line-height</code> 等于 <code>height</code>，例如都是 <code>36px</code>。</div>
+    </div>
+  </article>
+
+  <!-- =========================================================
+       06 · 固定定位
+       ========================================================= -->
+  <article class="topic" id="s-fixed" data-topic="fixed" style="--accent:#6b4caf;--accent-soft:#efeafb" aria-labelledby="title-fixed">
+    <header class="topic-head">
+      <div class="topic-title">
+        <span class="topic-no" aria-hidden="true">06</span>
+        <div>
+          <p class="topic-kicker">固定定位 · 钉在窗口上</p>
+          <h2 id="title-fixed">固定定位 position: fixed</h2>
+        </div>
+      </div>
+      <button class="master-btn" type="button" data-master="fixed" aria-pressed="false"><span class="tick" aria-hidden="true">✓</span><span class="master-label">标记已掌握</span></button>
+    </header>
+
+    <p class="one-liner"><code>position: fixed;</code> 把盒子钉在<mark>浏览器视口</mark>上：它脱离普通文档流，页面怎么滚，它都停在屏幕的同一个位置。</p>
+
+    <div class="two-col">
+      <div>
+        <h3 class="block-title">标准写法：position + 偏移 + z-index</h3>
+        <div class="code-card">
+          <div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>CSS · 右下角回顶部</span><button class="copy-btn" type="button" data-copy>复制</button></div>
+          <pre><code>.back-top {
+  position: fixed;      /* 相对浏览器视口固定 */
+  right: 28px;
+  bottom: 36px;
+  z-index: 99;          /* 重叠时压在其它内容上面 */
+  width: 48px;
+  height: 48px;
+  line-height: 48px;
+  text-align: center;
+  color: #fff;
+  background-color: #dd6444;
+  border-radius: 50%;
+  text-decoration: none;
+}</code></pre>
+        </div>
+        <div class="tip"><span class="tip-label">现场示范</span>本页右下角、你一路往下滚时一直跟着的 <strong>「↑」按钮</strong>，就是 <code>position: fixed</code>；它同时还写着 <code>href="#top"</code>，点一下就用到了 02 的锚点。</div>
+      </div>
+
+      <div class="stack">
+        <div>
+          <h3 class="block-title">三句话记牢它</h3>
+          <ul class="plain-list">
+            <li><strong>参照物：</strong>浏览器视口（你看到的窗口），不是父盒子。</li>
+            <li><strong>脱离文档流：</strong>不占原来的位置，后面的元素会当它不存在照样排。</li>
+            <li><strong>滚动不动：</strong>页面滚到哪，它都停在视口的同一处。</li>
+          </ul>
+        </div>
+        <div class="table-wrap">
+          <table class="table-compact" aria-label="四种定位方式对比">
+            <thead><tr><th>position</th><th>参照谁</th><th>占不占原位置</th></tr></thead>
+            <tbody>
+              <tr><td><code>static</code></td><td>默认值，正常文档流</td><td>占</td></tr>
+              <tr><td><code>relative</code></td><td>自己原来的位置偏移</td><td>占</td></tr>
+              <tr><td><code>absolute</code></td><td>最近的已定位祖先；没有就相对初始包含块</td><td>不占</td></tr>
+              <tr><td><code>fixed</code></td><td>浏览器视口</td><td>不占</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="block-title spaced-top">小剧场：在这个迷你网页里滚一下</h3>
+    <div class="fixed-lab" id="fixedLab">
+      <div class="fixed-toolbar" role="group" aria-label="切换定位方式">
+        <span class="lab-caption">点按钮切换，再在窗口里往下滚</span>
+        <button class="mode-btn is-active" type="button" data-fixed-mode="fixed" aria-pressed="true">position: fixed</button>
+        <button class="mode-btn" type="button" data-fixed-mode="static" aria-pressed="false">position: static</button>
+      </div>
+      <iframe class="fixed-frame" id="fixedFrame" title="固定定位演示：滚动窗口查看紫色徽章的位置变化"></iframe>
+      <p class="fixed-caption" id="fixedCaption"><strong>fixed：</strong>紫色徽章钉在窗口右下角。滚里面的文章，它一直看得见。切到 static 再滚，它就跟着内容走了。</p>
+    </div>
+
+    <div class="two-col" style="margin-top:16px">
+      <div class="tip"><span class="tip-label">偏移与层级</span><code>top</code>、<code>right</code>、<code>bottom</code>、<code>left</code> 决定钉在窗口的哪一边；<code>z-index</code> 决定重叠时谁在上面，值越大越靠前，默认 auto / 0。它只在定位元素上生效，fixed 本身就算已定位。</div>
+      <div class="tip warn"><span class="tip-label">易错</span>不写 <code>position: fixed;</code>，只写 <code>top: 20px;</code> 通常没效果；fixed 是相对窗口，不是相对父盒子；它脱流了，要自己调好 <code>right / bottom</code> 和宽高，别挡住正文。固定导航、侧边客服、回顶部都爱用它。</div>
+    </div>
+  </article>
+
+  <!-- =========================================================
+       07 · float 浮动
+       ========================================================= -->
+  <article class="topic" id="s-float" data-topic="float" style="--accent:#2f8360;--accent-soft:#e5f5ec" aria-labelledby="title-float">
+    <header class="topic-head">
+      <div class="topic-title">
+        <span class="topic-no" aria-hidden="true">07</span>
+        <div>
+          <p class="topic-kicker">float 浮动 · 左右排排站</p>
+          <h2 id="title-float">float 浮动</h2>
+        </div>
+      </div>
+      <button class="master-btn" type="button" data-master="float" aria-pressed="false"><span class="tick" aria-hidden="true">✓</span><span class="master-label">标记已掌握</span></button>
+    </header>
+
+    <p class="one-liner"><code>float: left / right;</code> 让盒子像排队一样<mark>靠左或靠右浮起来</mark>：它脱离普通文档流，后面的行内内容会绕着它排。</p>
+
+    <div class="two-col">
+      <div class="stack">
+        <div>
+          <h3 class="block-title">它到底干了什么？</h3>
+          <ul class="plain-list">
+            <li><strong>向左 / 向右靠：</strong>左浮动元素尽量贴左，右浮动尽量贴右；一行不够放，后一个就换到下一行。</li>
+            <li><strong>脱离普通文档流：</strong>不再老老实实独占一行，后面的文字 / 行内内容会环绕它。<span class="small-note">（文字环绕是 float 的典型效果。）</span></li>
+            <li><strong>会变成块级盒：</strong>不管原来是什么元素，浮动后都能设宽高，要记得写 <code>width</code>。</li>
+            <li><strong>父盒可能包不住：</strong>父元素没有固定高度时，浮动子元素不撑开它 → 高度塌陷，下一节专门治它。</li>
+          </ul>
+          <div class="pill-row" aria-label="float 的四个值">
+            <span class="pill accent">float 的值</span>
+            <span class="pill">left 向左</span>
+            <span class="pill">right 向右</span>
+            <span class="pill">none 不浮动（默认）</span>
+            <span class="pill">inherit 继承父级</span>
+          </div>
+        </div>
+        <div class="tip"><span class="tip-label">操作题里的固定搭配</span>顶部：LOGO 左浮动、导航右浮动；主体：表单左浮动、海报右浮动。两边都写宽高和 <code>margin-top</code>，父级记得清浮动。没有 <code>float: center</code> 这种值。</div>
+      </div>
+
+      <div>
+        <h3 class="block-title">把整页排开的几行关键 CSS</h3>
+        <div class="code-card">
+          <div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>CSS · 左右布局</span><button class="copy-btn" type="button" data-copy>复制</button></div>
+          <pre><code>/* 顶部：LOGO 靠左，导航靠右 */
+.logo { float: left; }
+.nav  { float: right; }
+
+/* 主体：左表单，右海报 */
+.form-card {
+  float: left;
+  width: 420px;
+  height: 480px;
+}
+.poster {
+  float: right;
+  width: 520px;
+  height: 340px;
+}</code></pre>
+        </div>
+        <p class="code-note">宽度要放得下：420 + 520 ≤ 版心宽度，还有 <code>box-sizing: border-box</code> 帮忙把 padding、border 算进宽高；否则右边那块可能被挤到下一行。</p>
+      </div>
+    </div>
+
+    <h3 class="block-title spaced-top">小演练：三种场景，一眼看懂浮动和塌陷</h3>
+    <div class="float-lab" id="floatLab" data-scene="normal">
+      <div class="float-toolbar" role="group" aria-label="切换浮动场景">
+        <span class="lab-caption">点按钮切换场景，观察父盒子和后面的内容</span>
+        <button class="mode-btn is-active" type="button" data-float-scene="normal" aria-pressed="true">普通流</button>
+        <button class="mode-btn" type="button" data-float-scene="float" aria-pressed="false">左右浮动 · 未清除</button>
+        <button class="mode-btn" type="button" data-float-scene="clear" aria-pressed="false">清除浮动后</button>
+      </div>
+      <div class="float-stage">
+        <div class="float-parent" id="floatParent">
+          <div class="fbox fbox-blue">蓝盒子<small id="floatBlueHint">正常流</small></div>
+          <div class="fbox fbox-orange">橙盒子<small id="floatOrangeHint">正常流</small></div>
+        </div>
+        <div class="after-box">↓ 后面的内容 / 页脚</div>
+      </div>
+      <div class="float-readout" id="floatReadout" aria-live="polite">
+        <span>父容器实测高度</span><strong id="floatHeight">166px</strong><span id="floatMessage">普通块级：上下排，父盒子自然包住。</span>
+      </div>
+    </div>
+
+    <div class="tip warn"><span class="tip-label">易错</span><code>float: left;</code> 不是“设置成行内元素”，也不是垂直居中；它让元素脱离普通文档流，但后面的行内内容仍会环绕。别把左右方向写反：想让表单在左、海报在右，就让表单 <code>float: left;</code>、海报 <code>float: right;</code>。一行放不下时，后面的浮动元素会自动换行。</div>
+  </article>
+
+  <!-- =========================================================
+       08 · 清除浮动
+       ========================================================= -->
+  <article class="topic" id="s-clear" data-topic="clear" style="--accent:#9a5a45;--accent-soft:#f8ebe4" aria-labelledby="title-clear">
+    <header class="topic-head">
+      <div class="topic-title">
+        <span class="topic-no" aria-hidden="true">08</span>
+        <div>
+          <p class="topic-kicker">清除浮动 · 把父盒子重新撑起来</p>
+          <h2 id="title-clear">清除浮动</h2>
+        </div>
+      </div>
+      <button class="master-btn" type="button" data-master="clear" aria-pressed="false"><span class="tick" aria-hidden="true">✓</span><span class="master-label">标记已掌握</span></button>
+    </header>
+
+    <p class="one-liner">浮动子元素不撑父盒，父盒就会<mark>高度塌陷</mark>；清除浮动不是“取消浮动”，而是让父盒重新包住它们，别让后面的页脚往上挤。</p>
+
+    <h3 class="block-title">先看一条因果链</h3>
+    <div class="symptom-chain">
+      <div class="symptom-item"><b>症状</b><span>父盒子背景 / 边框缩成一条线，页脚或下一个模块往上爬。</span></div>
+      <div class="symptom-item"><b>原因</b><span>子元素都 float 了、父元素又没写固定高度，自动高度算不到浮动子元素。</span></div>
+      <div class="symptom-item"><b>处方</b><span>清除浮动：让父元素重新包住浮动的孩子，把高度撑回来。</span></div>
+    </div>
+    <p class="code-note" style="margin-top:10px">可以回到 07 的小演练，点一下“左右浮动 · 未清除”和“清除浮动后”，对照看父容器实测高度。</p>
+
+    <h3 class="block-title spaced-top">三种写法：考试认得出，操作题选一种用</h3>
+    <div class="method-grid">
+      <div class="method-card featured">
+        <span class="method-tag">课件常用 · 末尾空块</span>
+        <h3>① 最后加一个清浮动的块</h3>
+        <p>在父盒里面、所有浮动子元素之后放一个空块，给它 <code>clear: both;</code>。空块本身也要是块级元素。</p>
+        <div class="code-card">
+          <div class="code-head"><span>HTML + CSS</span></div>
+          <pre><code>&lt;!-- 父盒的最后一个孩子 --&gt;
+&lt;div class="clear"&gt;&lt;/div&gt;
+
+/* CSS */
+.clear {
+  clear: both;
+  height: 0;
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="method-card">
+        <span class="method-tag">答案工程常见 · BFC</span>
+        <h3>② 给父元素 overflow: hidden;</h3>
+        <p>父元素变成 BFC，自动把浮动孩子包进来。模拟卷答案常用在无固定高度的版心 <code>.page_wrap</code> 上。</p>
+        <div class="code-card">
+          <div class="code-head"><span>CSS</span></div>
+          <pre><code>.page_wrap {
+  width: 1200px;
+  margin: 0 auto;
+  overflow: hidden;
+}</code></pre>
+        </div>
+        <p class="small-note" style="margin:7px 0 0">注意：它同时也会把超出盒子的内容裁掉，别把需要外露的下拉菜单放进去。</p>
+      </div>
+
+      <div class="method-card">
+        <span class="method-tag">现代常用 · 不添空标签</span>
+        <h3>③ 父级用 ::after 伪元素</h3>
+        <p>给父元素加一个类（比如 <code>clearfix</code>），由 CSS 在它末尾自动“生成”一个负责清浮动的块。</p>
+        <div class="code-card">
+          <div class="code-head"><span>CSS</span></div>
+          <pre><code>.clearfix::after {
+  content: "";
+  display: block;
+  clear: both;
+}</code></pre>
+        </div>
+        <p class="small-note" style="margin:7px 0 0">用法：<code>&lt;div class="wrap clearfix"&gt;</code>。演示里 07 的“清除浮动后”用的就是这一招。</p>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-top:17px">
+      <div class="tip"><span class="tip-label">clear 的取值和位置</span><code>clear: left;</code> 清左浮动，<code>right</code> 清右浮动，<code>both</code> 两边都清，<code>none</code> 不清。它是写在“要清除浮动的那个元素自己”身上的；作为父盒的最后一个孩子时，它被推到所有浮动下方，顺手把父盒撑高。</div>
+      <div class="tip warn"><span class="tip-label">放错位置就白写</span>空块要放在<strong>父元素里面、浮动元素后面</strong>。放到父元素外面，它自己换行了，父盒还是塌的。另外，<code>text-align: center;</code> 只能让里面的行内内容居中，<strong>不能清除浮动</strong>；只给父元素写死高度也只是遮住症状，不是真清浮动。</div>
+    </div>
+  </article>
+
+  <!-- =========================================================
+       综合操作题：把考点串起来
+       ========================================================= -->
+  <section class="exam-section" id="exam" aria-labelledby="exam-title">
+    <div class="section-head">
+      <p class="section-kicker">Final Assembly · 把考点串成一道题</p>
+      <h2 id="exam-title">把 8 个考点，装进一道 60 分操作题</h2>
+      <p>模拟卷的操作题主线几乎都是：外部 CSS → div 模块 → 版心 → 左右浮动 → 清浮动 → 表单 → 页脚，最后用固定定位做回顶部。先背结构，再按题目改数值。</p>
+    </div>
+
+    <div class="exam-grid">
+      <div class="exam-panel">
+        <h3>HTML 骨架：先结构，给每个盒子起名</h3>
+        <p>注释里的编号就是对应考点。真实作答时 class 名、字段名、文案全部按题目替换。</p>
+        <div class="code-card">
+          <div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>index.html · 结构示意</span><button class="copy-btn" type="button" data-copy>复制</button></div>
+          <pre><code>&lt;!-- 01 / 02：顶部目的地 + 导航链接 --&gt;
+&lt;a name="top"&gt;&lt;/a&gt;
+
+&lt;div class="header"&gt;
+  &lt;div class="wrap"&gt;
+    &lt;div class="logo"&gt;拾光读书会&lt;/div&gt;
+    &lt;ul class="nav"&gt;
+      &lt;li&gt;&lt;a href="#signup"&gt;我要报名&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#footer"&gt;联系我们&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="main"&gt;
+  &lt;div class="wrap"&gt;
+    &lt;!-- 03 / 04 / 07：左表单，右海报 --&gt;
+    &lt;div class="signup" id="signup"&gt;
+      &lt;form action="#" method="post"&gt;
+        &lt;label for="name"&gt;姓名&lt;/label&gt;
+        &lt;input type="text" id="name" name="name" required&gt;
+        &lt;button type="submit"&gt;提交报名&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/div&gt;
+    &lt;div class="poster"&gt;海报 / 图片&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="footer" id="footer"&gt;页脚&lt;/div&gt;
+
+&lt;!-- 02 + 06：固定的回顶部，同时是锚点 --&gt;
+&lt;a class="back-top" href="#top" aria-label="回到顶部"&gt;↑&lt;/a&gt;</code></pre>
+        </div>
+      </div>
+
+      <div class="exam-panel">
+        <h3>CSS 骨架：数值按题目换，套路不变</h3>
+        <p>这里只保留骨架，表单每行的间距、圆角、颜色按题目补；和前面 8 节的写法完全是一套。</p>
+        <div class="code-card">
+          <div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>css/index.css · 结构示意</span><button class="copy-btn" type="button" data-copy>复制</button></div>
+          <pre><code>/* 04：先统一清掉默认边距 */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+ul { list-style: none; }
+
+/* 04 + 08：版心居中，::after 清浮动 */
+.wrap { width: 1200px; margin: 0 auto; }
+.wrap::after {
+  content: ""; display: block; clear: both;
+}
+
+/* 01 / 04 / 05：头部、LOGO、导航 */
+.header { height: 90px; background-color: #24123f; }
+.logo {
+  float: left; color: #fff;
+  font-family: "宋体"; font-size: 26px;
+  font-weight: bold;
+}
+.nav { float: right; }
+.nav li {
+  display: inline-block; width: 150px;
+  line-height: 90px; text-align: center;
+}
+.nav a {
+  color: #f4ecff; font-size: 18px;
+  text-decoration: none;
+}
+.nav a:hover { color: #ffd166; font-size: 26px; }
+
+/* 07 + 08：左右浮动 + 父级清浮动 */
+.main { height: 520px; background-color: #faf7ff; }
+.signup {
+  float: left; width: 420px;
+  height: 480px; margin-top: 20px;
+}
+.poster {
+  float: right; width: 520px;
+  height: 340px; margin-top: 70px;
+}
+
+/* 03 / 05：表单控件直接设字体 */
+.signup input, .signup button {
+  width: 240px; height: 36px;
+  border: 1px solid #c9b6ef; border-radius: 8px;
+  font-family: "宋体"; font-size: 20px;
+}
+.signup button {
+  color: #fff; background-color: #6d4aff; border: none;
+}
+
+/* 06：钉在窗口右下角 */
+.back-top {
+  position: fixed;
+  right: 28px; bottom: 36px; z-index: 99;
+  width: 48px; height: 48px; line-height: 48px;
+  text-align: center; color: #fff;
+  background-color: #dd6444;
+  border-radius: 50%; text-decoration: none;
+}</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <ol class="exam-steps" aria-label="操作题建议作答顺序">
+      <li>建目录，link 外部样式</li>
+      <li>reset，设版心</li>
+      <li>div 搭三大模块</li>
+      <li>float 排左右</li>
+      <li>clear 清浮动</li>
+      <li>补表单和字体</li>
+      <li>fixed 回顶部，对图检查</li>
+    </ol>
+
+    <div class="exam-check">
+      <h3>交卷前 60 秒，照这个顺序扫一遍 <span>CHECK LIST</span></h3>
+      <ol class="checklist">
+        <li><strong>class 名、宽高、颜色</strong>和题目一一对应；外部样式表 <code>href="css/index.css"</code> 路径写对。</li>
+        <li><code>*</code> 已经清掉默认 margin / padding；<code>ul</code> 没有小圆点，<code>a</code> 没有下划线。</li>
+        <li>导航悬停 <code>a:hover</code> 改对了字体大小和颜色；链接目标写对。</li>
+        <li>表单每个 input 都有 <code>id</code>、<code>name</code>、<code>required</code>；<code>label for</code> 和 <code>id</code> 一一对应。</li>
+        <li>输入框、按钮直接设了字体；边框有 <code>solid</code>；圆角、宽高、行距对着题目。</li>
+        <li>左右浮动的方向和 <code>margin-top</code> 别写反；两块宽度放得下；父级已清浮动。</li>
+        <li><code>position: fixed;</code> 有写偏移和 <code>z-index</code>，没有遮住主要内容。</li>
+        <li>图片路径、CSS 背景 <code>../img/</code> 对；整页无横向滚动条；代码有注释、缩进整齐。</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       模拟卷勘误
+       ========================================================= -->
+  <aside class="errata" id="errata" aria-labelledby="errata-title">
+    <div class="errata-icon" aria-hidden="true">!</div>
+    <div>
+      <p class="errata-kicker">阿灯校对 · 先看这一条</p>
+      <h2 id="errata-title">有些括号里的答案，和答案卷不一样</h2>
+      <p>我把题目、答案卷和逐题解析对了一遍：有的题干括号里的红字 / 手写字母串了位，不是知识点变了。别背括号里的字母，<strong>以答案卷和逐题解析为准</strong>；下面的小测也已按 CSS 标准重新校正。</p>
+      <div class="errata-grid">
+        <div class="errata-card">
+          <strong>模拟卷五 · 云屿旧物市集（红字批注版）</strong>
+          <p>第 11、13、15、16、20 题的括号标记与答案卷不一致。答案卷是：<code>11 B · 13 B · 15 D · 16 A · 20 C</code></p>
+        </div>
+        <div class="errata-card">
+          <strong>模拟卷六 · 星火校园创客展（题目卷）</strong>
+          <p>第 2、6、16 题的括号标记与答案卷不一致。答案卷是：<code>2 D · 6 B · 16 D</code></p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       互动小测
+       ========================================================= -->
+  <section class="quiz-shell" id="quiz" aria-labelledby="quiz-title">
+    <div class="quiz-intro">
+      <p class="section-kicker">Check Yourself · 考前自测</p>
+      <h2 id="quiz-title">16 道题，看看灯亮了几盏？</h2>
+      <p>按模拟卷选择题的常见问法改写：每题 2 分，共 32 分。选完立刻出解析；做错的题，点解析下方的链接回到对应考点再看一眼。</p>
+    </div>
+    <div class="quiz-card" id="quizCard" aria-live="polite">
+      <noscript><p>自测需要浏览器启用 JavaScript。上面的考点讲解和代码不依赖脚本，仍然可以正常阅读。</p></noscript>
+      <p>小测加载中…</p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div>
+      <p class="footer-brand">阿灯 <span>·</span> HTML 复习手账</p>
+      <p class="footer-copy">整理自 HTML 网页课堂笔记（9.16–12.8）与复习题模拟卷（3–6、练习 1–2）；答案和表述已按 CSS 标准核对。演示都在本页离线运行。</p>
+    </div>
+    <div>
+      <p class="footer-wish">灯亮着，重点就不黑。<br>考场上：先结构，后样式，再检查。</p>
+      <button class="print-btn" id="printBtn" type="button">打印 / 存成 PDF</button>
+    </div>
+  </footer>
+</main>
+
+<a class="back-top" id="backTop" href="#top" aria-label="回到页面顶部" title="回到顶部">↑</a>
+
+
+<script>
+(() => {
+  'use strict';
+
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+  const TOPICS = ['a', 'anchor', 'form', 'div', 'font', 'fixed', 'float', 'clear'];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------------------------------------------------------
+     1. 学习进度（localStorage 可失败；不影响正文）
+     --------------------------------------------------------- */
+  const STORE_KEY = 'adeng-html-review-v1';
+  let store = { mastered: [], bestPoints: 0 };
+
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+    if (Array.isArray(raw.mastered)) {
+      store.mastered = raw.mastered.filter((key) => TOPICS.includes(key));
+    }
+    if (Number.isFinite(raw.bestPoints)) {
+      store.bestPoints = Math.max(0, Math.min(32, raw.bestPoints));
+    }
+  } catch (error) {
+    store = { mastered: [], bestPoints: 0 };
+  }
+
+  function persist() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(store));
+    } catch (error) {
+      /* file:// 或隐私模式下可能不能存；保持本次会话可用即可 */
+    }
+  }
+
+  const masterButtons = $$('.master-btn');
+  const mapCards = $$('.map-card');
+  const progressLabel = $('#progressLabel');
+  const progressFill = $('#progressFill');
+  const resetProgress = $('#resetProgress');
+
+  function syncMastery() {
+    const mastered = new Set(store.mastered);
+
+    masterButtons.forEach((button) => {
+      const isOn = mastered.has(button.dataset.master);
+      button.setAttribute('aria-pressed', String(isOn));
+      const label = $('.master-label', button);
+      if (label) label.textContent = isOn ? '已掌握' : '标记已掌握';
+    });
+
+    mapCards.forEach((card) => {
+      card.classList.toggle('is-mastered', mastered.has(card.dataset.topic));
+    });
+
+    const count = mastered.size;
+    if (progressLabel) {
+      progressLabel.textContent = count === 8 ? '全部点亮 8 / 8' : `已掌握 ${count} / 8`;
+    }
+    if (progressFill) progressFill.style.width = `${(count / 8) * 100}%`;
+    if (resetProgress) resetProgress.disabled = count === 0;
+  }
+
+  masterButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const key = button.dataset.master;
+      const index = store.mastered.indexOf(key);
+      if (index >= 0) {
+        store.mastered.splice(index, 1);
+      } else {
+        store.mastered.push(key);
+      }
+      persist();
+      syncMastery();
+    });
+  });
+
+  if (resetProgress) {
+    resetProgress.addEventListener('click', () => {
+      store.mastered = [];
+      persist();
+      syncMastery();
+    });
+  }
+
+  syncMastery();
+
+  /* ---------------------------------------------------------
+     2. 代码复制
+     --------------------------------------------------------- */
+  document.addEventListener('click', async (event) => {
+    const button = event.target.closest('.copy-btn');
+    if (!button) return;
+
+    const card = button.closest('.code-card');
+    const pre = card ? card.querySelector('pre') : null;
+    if (!pre) return;
+
+    const text = pre.textContent.replace(/\s+$/, '');
+    let success = false;
+
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      try {
+        await navigator.clipboard.writeText(text);
+        success = true;
+      } catch (error) {
+        success = false;
+      }
+    }
+
+    if (!success) {
+      const helper = document.createElement('textarea');
+      helper.value = text;
+      helper.setAttribute('readonly', '');
+      helper.style.position = 'fixed';
+      helper.style.top = '-1000px';
+      helper.style.opacity = '0';
+      document.body.appendChild(helper);
+      helper.select();
+      try {
+        success = document.execCommand('copy');
+      } catch (error) {
+        success = false;
+      }
+      helper.remove();
+    }
+
+    if (!success) {
+      try {
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(pre);
+        selection.removeAllRanges();
+        selection.addRange(range);
+      } catch (error) {
+        /* 极少数环境不允许选中，保留按钮提示即可 */
+      }
+    }
+
+    const original = button.dataset.originalLabel || button.textContent;
+    button.dataset.originalLabel = original;
+    window.clearTimeout(button._copyTimer);
+    button.textContent = success ? '已复制 ✓' : '已选中，按 Ctrl+C';
+    button.classList.toggle('copied', success);
+    button._copyTimer = window.setTimeout(() => {
+      button.textContent = original;
+      button.classList.remove('copied');
+    }, 1600);
+  });
+
+  /* ---------------------------------------------------------
+     3. 吸顶导航高亮 + 回顶部显示
+     --------------------------------------------------------- */
+  const navLinks = $$('.cn-link');
+  const navSections = navLinks
+    .map((link) => {
+      const target = link.getAttribute('href');
+      return target && target.startsWith('#') ? document.querySelector(target) : null;
+    })
+    .filter(Boolean);
+  const backTop = $('#backTop');
+
+  let scrollQueued = false;
+
+  function updateScrollUi() {
+    scrollQueued = false;
+    const y = window.scrollY || window.pageYOffset || 0;
+
+    if (backTop) backTop.classList.toggle('is-visible', y > 620);
+
+    let activeIndex = -1;
+    const probe = y + Math.min(240, window.innerHeight * 0.35);
+    navSections.forEach((section, index) => {
+      const rect = section.getBoundingClientRect();
+      const top = rect.top + y;
+      const bottom = rect.bottom + y;
+      if (top <= probe && bottom > probe) activeIndex = index;
+    });
+
+    const atBottom = window.innerHeight + y >= document.documentElement.scrollHeight - 4;
+    if (atBottom && navSections.length > 0) activeIndex = navSections.length - 1;
+
+    navLinks.forEach((link, index) => {
+      const isActive = index === activeIndex;
+      link.classList.toggle('is-active', isActive);
+      if (isActive) {
+        link.setAttribute('aria-current', 'true');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  function requestScrollUi() {
+    if (scrollQueued) return;
+    scrollQueued = true;
+    window.requestAnimationFrame(updateScrollUi);
+  }
+
+  window.addEventListener('scroll', requestScrollUi, { passive: true });
+  window.addEventListener('resize', requestScrollUi);
+  updateScrollUi();
+
+  /* ---------------------------------------------------------
+     4. 表单演示：原生校验 + 只在本页预览提交内容
+     --------------------------------------------------------- */
+  const demoForm = $('#demoForm');
+  const formResult = $('#formResult');
+
+  if (demoForm && formResult) {
+    const placeholder = formResult.textContent;
+
+    demoForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!demoForm.reportValidity()) return;
+
+      const data = new FormData(demoForm);
+      const lines = [
+        `method = ${String(demoForm.getAttribute('method') || 'get').toUpperCase()}  （本地演示，没有真的发送）`,
+        `action = ${demoForm.getAttribute('action') || ''}`,
+        '',
+      ];
+
+      for (const [key, value] of data.entries()) {
+        lines.push(`${key.padEnd(10, ' ')} = ${JSON.stringify(String(value))}`);
+      }
+
+      formResult.textContent = lines.join('\n');
+      formResult.classList.remove('is-empty');
+    });
+
+    demoForm.addEventListener('reset', () => {
+      window.setTimeout(() => {
+        formResult.textContent = placeholder;
+        formResult.classList.add('is-empty');
+      }, 0);
+    });
+  }
+
+  /* ---------------------------------------------------------
+     5. 盒模型实验
+     --------------------------------------------------------- */
+  const boxLab = $('#boxLab');
+
+  if (boxLab) {
+    const widthInput = $('#bmWidth');
+    const paddingInput = $('#bmPadding');
+    const borderInput = $('#bmBorder');
+    const boxElement = $('#bmBox');
+    const contentElement = $('#bmContent');
+    const totalElement = $('#bmTotal');
+    const formulaElement = $('#bmFormula');
+    const subElement = $('#bmSub');
+    const widthOut = $('#bmWidthOut');
+    const paddingOut = $('#bmPaddingOut');
+    const borderOut = $('#bmBorderOut');
+    const modeButtons = $$('[data-box-mode]', boxLab);
+    let boxMode = 'content-box';
+
+    function updateBoxLab() {
+      const width = Number(widthInput.value);
+      const padding = Number(paddingInput.value);
+      const border = Number(borderInput.value);
+      const isBorderBox = boxMode === 'border-box';
+      const contentWidth = isBorderBox
+        ? Math.max(0, width - padding * 2 - border * 2)
+        : width;
+      const totalWidth = isBorderBox ? width : width + padding * 2 + border * 2;
+
+      widthOut.textContent = `${width}px`;
+      paddingOut.textContent = `${padding}px`;
+      borderOut.textContent = `${border}px`;
+
+      boxElement.style.borderWidth = `${border}px`;
+      boxElement.style.padding = `${padding}px`;
+      contentElement.style.width = `${contentWidth}px`;
+      contentElement.textContent = `内容 ${contentWidth}px`;
+      totalElement.textContent = `${totalWidth}px`;
+
+      if (isBorderBox) {
+        formulaElement.textContent = `内容宽 = ${width} − ${padding}×2 − ${border}×2 = ${contentWidth}px`;
+        subElement.textContent = `border-box：声明的 width 已经包含 content + padding + border，实际占地就是 ${width}px。`;
+      } else {
+        formulaElement.textContent = `总宽 = ${width} + ${padding}×2 + ${border}×2 = ${totalWidth}px`;
+        subElement.textContent = '默认 content-box：width 只算内容区，padding 和 border 要另外加；margin 不计入。';
+      }
+    }
+
+    function setBoxMode(nextMode) {
+      boxMode = nextMode;
+      modeButtons.forEach((button) => {
+        const active = button.dataset.boxMode === boxMode;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+      updateBoxLab();
+    }
+
+    modeButtons.forEach((button) => {
+      button.addEventListener('click', () => setBoxMode(button.dataset.boxMode));
+    });
+
+    [widthInput, paddingInput, borderInput].forEach((input) => {
+      input.addEventListener('input', updateBoxLab);
+    });
+
+    $$('[data-box-preset]', boxLab).forEach((button) => {
+      button.addEventListener('click', () => {
+        if (button.dataset.boxPreset === 'content') {
+          widthInput.value = '200';
+          paddingInput.value = '10';
+          borderInput.value = '2';
+          setBoxMode('content-box');
+        } else {
+          widthInput.value = '300';
+          paddingInput.value = '20';
+          borderInput.value = '5';
+          setBoxMode('border-box');
+        }
+      });
+    });
+
+    updateBoxLab();
+  }
+
+  /* ---------------------------------------------------------
+     6. 字体实验室
+     --------------------------------------------------------- */
+  const fontFamily = $('#fontFamily');
+
+  if (fontFamily) {
+    const fontFamilies = {
+      songti: '"宋体", SimSun, serif',
+      yahei: '"Microsoft YaHei", "微软雅黑", sans-serif',
+      kaiti: '"KaiTi", "楷体", serif',
+      dengxian: '"DengXian", "等线", sans-serif',
+    };
+
+    const fontSize = $('#fontSize');
+    const fontBold = $('#fontBold');
+    const fontItalic = $('#fontItalic');
+    const fontColor = $('#fontColor');
+    const fontAlign = $('#fontAlign');
+    const fontDecoration = $('#fontDecoration');
+    const fontSpacing = $('#fontSpacing');
+    const fontPreview = $('#fontPreview');
+    const fontCss = $('#fontCss');
+    const fontSizeOut = $('#fontSizeOut');
+    const fontColorOut = $('#fontColorOut');
+    const fontSpacingOut = $('#fontSpacingOut');
+
+    function updateFontLab() {
+      const family = fontFamilies[fontFamily.value] || fontFamilies.songti;
+      const size = Number(fontSize.value);
+      const spacing = Number(fontSpacing.value);
+      const weight = fontBold.checked ? 'bold' : 'normal';
+      const style = fontItalic.checked ? 'italic' : 'normal';
+
+      fontPreview.style.fontFamily = family;
+      fontPreview.style.fontSize = `${size}px`;
+      fontPreview.style.fontWeight = weight;
+      fontPreview.style.fontStyle = style;
+      fontPreview.style.color = fontColor.value;
+      fontPreview.style.textAlign = fontAlign.value;
+      fontPreview.style.textDecoration = fontDecoration.value;
+      fontPreview.style.letterSpacing = `${spacing}px`;
+
+      fontSizeOut.textContent = `${size}px`;
+      fontColorOut.textContent = fontColor.value;
+      fontSpacingOut.textContent = `${spacing}px`;
+
+      fontCss.textContent = [
+        'p {',
+        `  font-family: ${family};`,
+        `  font-size: ${size}px;`,
+        `  font-style: ${style};`,
+        `  font-weight: ${weight};`,
+        `  color: ${fontColor.value};`,
+        `  text-align: ${fontAlign.value};`,
+        `  text-decoration: ${fontDecoration.value};`,
+        `  letter-spacing: ${spacing}px;`,
+        '}',
+      ].join('\n');
+    }
+
+    [fontFamily, fontSize, fontBold, fontItalic, fontColor, fontAlign, fontDecoration, fontSpacing].forEach((control) => {
+      control.addEventListener('input', updateFontLab);
+      control.addEventListener('change', updateFontLab);
+    });
+
+    updateFontLab();
+  }
+
+  /* ---------------------------------------------------------
+     7. 固定定位小剧场（iframe 是真正的独立视口）
+     --------------------------------------------------------- */
+  const fixedFrame = $('#fixedFrame');
+
+  if (fixedFrame) {
+    const fixedCaption = $('#fixedCaption');
+    const fixedButtons = $$('[data-fixed-mode]');
+    let fixedMode = 'fixed';
+
+    function buildFixedDocument(mode) {
+      const isFixed = mode === 'fixed';
+      const pinStyle = isFixed
+        ? 'position: fixed; right: 18px; bottom: 20px; z-index: 9;'
+        : 'position: static; display: inline-block; margin-top: 16px;';
+      const tagText = isFixed ? '固定定位 fixed · 在窗口里向下滚' : '普通定位 static · 在窗口里向下滚';
+      const pinText = isFixed ? '↗ 固定小徽章' : '↗ 普通小徽章';
+
+      return `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: auto; }
+  body {
+    margin: 0;
+    padding: 22px 20px 27px;
+    color: #2f2c25;
+    background: #fff9ee;
+    font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.85;
+  }
+  .docs {
+    padding: 17px 18px;
+    border: 1px solid #eadfce;
+    border-radius: 16px;
+    background: #fffdf8;
+  }
+  .tag {
+    display: inline-block;
+    margin-bottom: 7px;
+    padding: 2px 8px;
+    color: #6b4caf;
+    border-radius: 999px;
+    background: #efeafb;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .06em;
+  }
+  h4 { margin: 0 0 8px; color: #33264f; font-size: 19px; line-height: 1.5; }
+  p { margin: 0 0 14px; }
+  .pin {
+    ${pinStyle}
+    padding: 9px 15px;
+    color: #fff;
+    border-radius: 999px;
+    background: #7050b0;
+    box-shadow: 0 7px 18px rgba(64, 39, 110, .28);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+  <div class="docs">
+    <span class="tag">${tagText}</span>
+    <h4>云屿旧物交换市集</h4>
+    <p>把闲置带来，把喜欢带走。周末的旧书、旧唱片和手作小物，都在操场边等你。</p>
+    <p>这一页故意写得很长，方便你在小窗口里往下滚。文字、卡片和间距都只是背景，真正的主角是右下角那枚紫色的小徽章。</p>
+    <p>摊主报名从周一开始：带上你的旧物、一块干净的小桌布，还有一句想对下一位主人说的话。</p>
+    <p>如果你选了 fixed，不管滚到哪一段，它都钉在窗口的右下角，像个尽职的小提示牌。</p>
+    <p>如果切成 static，它就回到普通文档流里，乖乖排在文章末尾；你一滚动，它就跟着内容一起离开视野。</p>
+    <p>市集时间：周六 14:00—18:00。地点：图书馆前草坪。雨天改到学生活动中心一层。</p>
+    <p>最后一段：谢谢你来逛摊。希望你带来的旧物，也能在这里遇见新的故事。</p>
+  </div>
+  <div class="pin">${pinText}</div>
+</body>
+</html>`;
+    }
+
+    function renderFixedDemo() {
+      const isFixed = fixedMode === 'fixed';
+
+      fixedButtons.forEach((button) => {
+        const active = button.dataset.fixedMode === fixedMode;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+
+      fixedFrame.srcdoc = buildFixedDocument(fixedMode);
+      fixedCaption.innerHTML = isFixed
+        ? '<strong>fixed：</strong>紫色徽章钉在窗口右下角。滚里面的文章，它一直看得见。切到 static 再滚，它就回到文章末尾了。'
+        : '<strong>static：</strong>徽章回到普通文档流、排在文章最后。现在滚这个小窗口，它会跟着内容一起离开视野。';
+    }
+
+    fixedButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        if (fixedMode === button.dataset.fixedMode) return;
+        fixedMode = button.dataset.fixedMode;
+        renderFixedDemo();
+      });
+    });
+
+    renderFixedDemo();
+  }
+
+  /* ---------------------------------------------------------
+     8. 浮动小演练
+     --------------------------------------------------------- */
+  const floatLab = $('#floatLab');
+
+  if (floatLab) {
+    const floatButtons = $$('[data-float-scene]', floatLab);
+    const floatParent = $('#floatParent');
+    const floatHeight = $('#floatHeight');
+    const floatMessage = $('#floatMessage');
+    const floatReadout = $('#floatReadout');
+    const floatBlueHint = $('#floatBlueHint');
+    const floatOrangeHint = $('#floatOrangeHint');
+
+    const sceneMessages = {
+      normal: '普通块级：上下排，父盒子自然包住。',
+      float: '高度塌陷：父盒子没包住浮动子元素，后面的内容被往上带。',
+      clear: '清浮动后：父盒子重新包住子元素，后面的内容回到底部。',
+    };
+
+    function setFloatScene(scene) {
+      floatLab.dataset.scene = scene;
+
+      floatButtons.forEach((button) => {
+        const active = button.dataset.floatScene === scene;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+
+      floatBlueHint.textContent = scene === 'normal' ? '正常流' : 'float:left';
+      floatOrangeHint.textContent = scene === 'normal' ? '正常流' : 'float:right';
+      floatMessage.textContent = sceneMessages[scene];
+
+      window.requestAnimationFrame(() => {
+        const height = Math.round(floatParent.getBoundingClientRect().height);
+        floatHeight.textContent = `${height}px`;
+        floatReadout.classList.toggle('is-collapsed', height === 0);
+      });
+    }
+
+    floatButtons.forEach((button) => {
+      button.addEventListener('click', () => setFloatScene(button.dataset.floatScene));
+    });
+
+    setFloatScene('normal');
+  }
+
+  /* ---------------------------------------------------------
+     9. 16 道自测题
+     --------------------------------------------------------- */
+  const quizCard = $('#quizCard');
+
+  if (quizCard) {
+    const letters = ['A', 'B', 'C', 'D'];
+    const topicMeta = {
+      a: { label: '01 · a 标签', section: '#s-a' },
+      anchor: { label: '02 · 锚点', section: '#s-anchor' },
+      form: { label: '03 · 表单', section: '#s-form' },
+      div: { label: '04 · div 与盒模型', section: '#s-div' },
+      font: { label: '05 · 字体样式', section: '#s-font' },
+      fixed: { label: '06 · 固定定位', section: '#s-fixed' },
+      float: { label: '07 · float 浮动', section: '#s-float' },
+      clear: { label: '08 · 清除浮动', section: '#s-clear' },
+    };
+
+    const questions = [
+      {
+        topic: 'a',
+        prompt: '在 <code>&lt;a href="index.html"&gt;首页&lt;/a&gt;</code> 中，<code>href</code> 属性的作用是？',
+        options: ['设置链接文字的颜色', '指定点击后要去的目标地址', '只让链接在新窗口打开', '给链接文字加下划线'],
+        answer: 1,
+        explain: '<code>href</code> 管“去哪儿”；颜色、下划线由 CSS 设置，新窗口靠 <code>target="_blank"</code>。',
+      },
+      {
+        topic: 'a',
+        prompt: '鼠标悬停在超链接上时改变文字颜色和字号，应使用哪个选择器？',
+        options: ['<code>a:link</code>', '<code>a:visited</code>', '<code>a:hover</code>', '<code>a:active</code>'],
+        answer: 2,
+        explain: '<code>:link</code> 未访问，<code>:visited</code> 已访问，<code>:hover</code> 鼠标悬停，<code>:active</code> 按下那一刻。',
+      },
+      {
+        topic: 'anchor',
+        prompt: '页面顶部已有 <code>&lt;a name="top"&gt;&lt;/a&gt;</code>。要让“回到顶部”跳到它，<code>&lt;a href="____"&gt;回到顶部&lt;/a&gt;</code> 的横线处应填？',
+        options: ['<code>top</code>', '<code>#top</code>', '<code>name="top"</code>', '<code>href="top"</code>'],
+        answer: 1,
+        explain: '页内锚点要写 <code>#</code> + 目标 name 或 id 的值。少了 <code>#</code>，浏览器会把它当成一个普通地址去找。',
+      },
+      {
+        topic: 'a',
+        prompt: '希望 <code>&lt;a href="https://www.baidu.com"&gt;百度&lt;/a&gt;</code> 在新窗口或新标签页打开，应加哪个属性？',
+        options: ['<code>target="_self"</code>', '<code>target="_blank"</code>', '<code>href="_blank"</code>', '<code>new="window"</code>'],
+        answer: 1,
+        explain: '<code>_self</code> 是当前窗口（默认），<code>_blank</code> 才是新窗口 / 新标签页。',
+      },
+      {
+        topic: 'form',
+        prompt: '在 input 上添加 <code>required</code> 属性，表示什么？',
+        options: ['给输入框一个默认值', '限制最多能输多少个字', '把输入框变成只读', '必填项：空着提交会被浏览器拦下并提示'],
+        answer: 3,
+        explain: '<code>required</code> 是必填校验；只读用 <code>readonly</code>，灰色提示文字用 <code>placeholder</code>。',
+      },
+      {
+        topic: 'form',
+        prompt: '<code>&lt;label for="email"&gt;邮箱&lt;/label&gt;</code> 要和输入框建立关联，这个 input 必须有什么？',
+        options: ['<code>name="email"</code>', '<code>class="email"</code>', '<code>id="email"</code>', '<code>type="email"</code>'],
+        answer: 2,
+        explain: '<code>label</code> 的 <code>for</code> 要等于 input 的 <code>id</code>，点文字也能聚焦输入框。<code>name</code> 是提交时的字段名，别混。',
+      },
+      {
+        topic: 'form',
+        prompt: '一组单选按钮（radio）要互斥，只能选一个，关键要求是什么？',
+        options: ['<code>type</code> 都写成 <code>checkbox</code>', '它们的 <code>name</code> 必须相同，<code>value</code> 不同', '它们的 <code>id</code> 必须相同', '每个按钮都写 <code>required</code>'],
+        answer: 1,
+        explain: '同一组 radio 靠相同的 <code>name</code> 分组，提交时只带上被选中那一项的 <code>value</code>。id 全页唯一，不能重复。',
+      },
+      {
+        topic: 'div',
+        prompt: '<code>width: 200px; padding: 10px; border: 2px solid #000;</code>，在默认的 content-box 下，边框盒总宽度是？',
+        options: ['200px', '212px', '224px', '244px'],
+        answer: 2,
+        explain: '默认 content-box：200 + 左右 padding 10×2 + 左右 border 2×2 = <strong>224px</strong>。margin 在盒子外面，不算进去。',
+      },
+      {
+        topic: 'div',
+        prompt: '<code>box-sizing: border-box; width: 300px; padding: 20px; border: 5px solid #000;</code>，内容区宽度是？',
+        options: ['300px', '270px', '260px', '250px'],
+        answer: 3,
+        explain: 'border-box 的 width 包含 padding 和 border：300 − 20×2 − 5×2 = <strong>250px</strong>。',
+      },
+      {
+        topic: 'font',
+        prompt: '要把所有 p 元素的文字设为蓝色、字号 18px，正确的 CSS 是？',
+        options: [
+          '<code>p { color: blue; font-size: 18px; }</code>',
+          '<code>p { font-color: blue; font-size: 18px; }</code>',
+          '<code>p { color: blue; text-size: 18px; }</code>',
+          '<code>p { background: blue; font-size: 18px; }</code>',
+        ],
+        answer: 0,
+        explain: '文字颜色是 <code>color</code>，字号是 <code>font-size</code>；没有 <code>font-color</code> 和 <code>text-size</code>。',
+      },
+      {
+        topic: 'font',
+        prompt: '要让输入框里的文字显示宋体 20px，哪种做法对？',
+        options: [
+          '只给 body 设 <code>font-family: "宋体"; font-size: 20px;</code>，input 一定会自动继承',
+          '直接给 input 设 <code>font-family: "宋体"; font-size: 20px;</code>',
+          '给 input 设 <code>font-color: #333;</code>',
+          '给 input 设 <code>text-size: 20px;</code>',
+        ],
+        answer: 1,
+        explain: '表单控件通常不会自动继承 body 的字体，要直接给 <code>input</code>（按钮也一样）设置 <code>font-family</code> 和 <code>font-size</code>。',
+      },
+      {
+        topic: 'fixed',
+        prompt: '关于 <code>position: fixed;</code> 的元素，说法正确的是？',
+        options: [
+          '相对离它最近的已定位祖先元素定位',
+          '相对浏览器视口定位，页面滚动时位置不变',
+          '仍然占据原来的文档流位置',
+          '只能用在图片上',
+        ],
+        answer: 1,
+        explain: 'fixed 相对浏览器视口，<strong>脱离文档流</strong>，滚动时位置不变。相对最近已定位祖先的是 absolute。',
+      },
+      {
+        topic: 'float',
+        prompt: '给元素设置 <code>float: left;</code> 后，主要效果是？',
+        options: [
+          '让它在父元素里垂直居中',
+          '变成行内元素，并且仍占据普通文档流的位置',
+          '向左浮动、脱离标准文档流，后面的行内内容会环绕它',
+          '固定在浏览器窗口的左上角',
+        ],
+        answer: 2,
+        explain: 'float 让元素向左或向右靠，脱离普通文档流，后续行内内容环绕；它不负责垂直居中，也不等于 fixed。',
+      },
+      {
+        topic: 'float',
+        prompt: '浮动子元素让没有固定高度的父盒子出现高度塌陷，下列哪种做法不能解决？',
+        options: [
+          '给父元素设置 <code>overflow: hidden;</code>',
+          '在父元素内、最后一个浮动子元素后放一个带 <code>clear: both;</code> 的空块',
+          '给父元素设置 <code>text-align: center;</code>',
+          '给父元素用清除浮动的 <code>::after</code> 伪元素',
+        ],
+        answer: 2,
+        explain: '<code>text-align: center;</code> 只让行内内容水平居中，包不住浮动子元素。其余三种都是清浮动的方法。',
+      },
+      {
+        topic: 'clear',
+        prompt: 'CSS 中 <code>clear: both;</code> 的作用是？',
+        options: [
+          '清除该元素左右两侧的浮动影响，让它另起一行',
+          '清除元素里的文字',
+          '让元素水平居中',
+          '让元素变透明',
+        ],
+        answer: 0,
+        explain: '<code>clear</code> 清的是它两侧的浮动影响：<code>left</code> 清左浮动，<code>right</code> 清右浮动，<code>both</code> 两边都清。',
+      },
+      {
+        topic: 'clear',
+        prompt: '用空块清除浮动时，<code>&lt;div class="clear"&gt;&lt;/div&gt;</code> 应该放在哪里？',
+        options: [
+          '父元素外面、浮动元素之前',
+          '父元素里面、所有浮动子元素之后（最后一个子元素）',
+          '任意一个浮动子元素里面',
+          '父元素外面、最后即可',
+        ],
+        answer: 1,
+        explain: '只有清浮动块在<strong>父元素里面、浮动子元素之后</strong>，它被推下去时才会顺手把父盒撑高；放到外面只会移动它自己。',
+      },
+    ];
+
+    let questionIndex = 0;
+    let points = 0;
+    let answered = false;
+    const wrongTopics = new Set();
+    const totalQuestions = questions.length;
+    const maxPoints = totalQuestions * 2;
+
+    function quizTopHtml(question) {
+      const bestText = store.bestPoints > 0 ? `历史最佳 ${store.bestPoints} / ${maxPoints} 分` : '还没有记录，先试一次';
+      return `
+        <div class="quiz-top">
+          <span class="quiz-count">第 ${questionIndex + 1} / ${totalQuestions} 题</span>
+          <span class="quiz-topic">${topicMeta[question.topic].label}</span>
+          <span class="quiz-best">${bestText}</span>
+        </div>
+        <div class="quiz-progress-track" aria-hidden="true"><i id="quizProgressFill" style="width:${(questionIndex / totalQuestions) * 100}%"></i></div>
+        <h3 class="quiz-prompt" id="quizPrompt">${question.prompt}</h3>
+      `;
+    }
+
+    function renderQuestion() {
+      const question = questions[questionIndex];
+      answered = false;
+
+      quizCard.innerHTML = `
+        ${quizTopHtml(question)}
+        <div class="quiz-options" role="group" aria-labelledby="quizPrompt">
+          ${question.options.map((option, index) => `
+            <button class="quiz-option" type="button" data-option="${index}">
+              <span class="letter" aria-hidden="true">${letters[index]}</span>
+              <span class="option-text">${option}</span>
+            </button>
+          `).join('')}
+        </div>
+        <div class="quiz-feedback" id="quizFeedback" role="status"></div>
+        <div class="quiz-footer">
+          <p class="quiz-hint">先自己判断，再点选项。每题只有一次选择机会。</p>
+          <button class="quiz-next" id="quizNext" type="button" disabled>选一个答案</button>
+        </div>
+      `;
+    }
+
+    function answerQuestion(clickedIndex) {
+      if (answered) return;
+      const question = questions[questionIndex];
+      const isCorrect = clickedIndex === question.answer;
+      answered = true;
+      points += isCorrect ? 2 : 0;
+      if (!isCorrect) wrongTopics.add(question.topic);
+
+      $$('.quiz-option', quizCard).forEach((button, index) => {
+        button.disabled = true;
+        if (index === question.answer) button.classList.add('is-correct');
+        if (index === clickedIndex && !isCorrect) button.classList.add('is-wrong');
+        button.setAttribute('aria-pressed', String(index === clickedIndex));
+      });
+
+      const progress = $('#quizProgressFill');
+      if (progress) progress.style.width = `${((questionIndex + 1) / totalQuestions) * 100}%`;
+
+      const feedback = $('#quizFeedback');
+      feedback.classList.add('is-visible');
+      feedback.classList.toggle('is-wrong', !isCorrect);
+      feedback.innerHTML = isCorrect
+        ? `<strong>答对了 ✓</strong><p>${question.explain}</p><a href="${topicMeta[question.topic].section}">回看 ${topicMeta[question.topic].label} →</a>`
+        : `<strong>差一点 ×　正确答案是 ${letters[question.answer]}</strong><p>${question.explain}</p><a href="${topicMeta[question.topic].section}">回看 ${topicMeta[question.topic].label} →</a>`;
+
+      const nextButton = $('#quizNext');
+      nextButton.disabled = false;
+      nextButton.textContent = questionIndex === totalQuestions - 1 ? '看成绩 →' : '下一题 →';
+    }
+
+    function resultCopy(score) {
+      if (score === maxPoints) {
+        return {
+          title: '全对！灯全部亮了。',
+          text: '16 道全中，32 分。考场上保持这个节奏：先读题，再排除，最后检查拼写和标点。',
+        };
+      }
+      if (score >= 26) {
+        return {
+          title: '很稳，重点已经亮了大半。',
+          text: '只差一两盏小灯。把下面列出的薄弱考点点开再过一遍，就齐了。',
+        };
+      }
+      if (score >= 18) {
+        return {
+          title: '基础在线，再补几个漏光的地方。',
+          text: '错题不是坏消息，是考前送来的提示。顺着下面蓝色的考点链接回去看一眼，再来一次。',
+        };
+      }
+      return {
+        title: '别慌，这 16 题就是用来查漏的。',
+        text: '先回到考点地图，把解析里提到的几节顺一遍；看懂后点“再来一次”，分数会很快上来。',
+      };
+    }
+
+    function finishQuiz() {
+      if (points > store.bestPoints) {
+        store.bestPoints = points;
+        persist();
+      }
+
+      const copy = resultCopy(points);
+      const weak = Array.from(wrongTopics);
+      const weakHtml = weak.length
+        ? `<div class="quiz-result-topics" aria-label="还需要回看的考点">${weak.map((key) => `<a href="${topicMeta[key].section}">回看 ${topicMeta[key].label}</a>`).join('')}</div>`
+        : '';
+
+      quizCard.innerHTML = `
+        <div class="quiz-result">
+          <p class="quiz-result-kicker">你的成绩 · ${totalQuestions} 题</p>
+          <p class="quiz-result-score">${points}<span> / ${maxPoints} 分</span></p>
+          <h3>${copy.title}</h3>
+          <p>${copy.text}${store.bestPoints > 0 ? `　历史最佳：${store.bestPoints} / ${maxPoints} 分。` : ''}</p>
+          ${weakHtml}
+          <div class="quiz-result-actions">
+            <button class="quiz-next" id="quizRestart" type="button">再来一次 ↻</button>
+            <a class="btn btn-ghost" href="#map">回到考点地图</a>
+          </div>
+        </div>
+      `;
+
+      quizCard.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'nearest' });
+    }
+
+    quizCard.addEventListener('click', (event) => {
+      const optionButton = event.target.closest('.quiz-option');
+      if (optionButton) {
+        answerQuestion(Number(optionButton.dataset.option));
+        return;
+      }
+
+      if (event.target.closest('#quizNext')) {
+        if (!answered) return;
+        if (questionIndex < totalQuestions - 1) {
+          questionIndex += 1;
+          renderQuestion();
+          quizCard.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'nearest' });
+        } else {
+          finishQuiz();
+        }
+        return;
+      }
+
+      if (event.target.closest('#quizRestart')) {
+        questionIndex = 0;
+        points = 0;
+        wrongTopics.clear();
+        renderQuestion();
+        quizCard.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'nearest' });
+      }
+    });
+
+    renderQuestion();
+  }
+
+  /* ---------------------------------------------------------
+     10. 打印按钮
+     --------------------------------------------------------- */
+  const printBtn = $('#printBtn');
+  if (printBtn) printBtn.addEventListener('click', () => window.print());
+})();
+
+</script>
+</body>
+</html>
